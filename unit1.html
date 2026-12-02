@@ -317,6 +317,7 @@ body { font-size: 16px; }
 </style>
 </head>
 <body>
+<div id="reviewRibbon" style="background:#fff4d6;color:#7a5200;text-align:center;font-weight:700;font-size:14px;padding:7px 12px;border-bottom:1px solid #f0d58a">מצב סקירה — כל השלבים פתוחים וניתן לדלג בסרטונים</div>
 <header class="site-header">
 <div class="container">
 <div class="logos">
@@ -431,6 +432,9 @@ body { font-size: 16px; }
 const VIDEO_ID = 'f9GGjyiowI8';
 const ANTHEM_ID = 'R-1tSBDnIUA';
 const STORE_KEY = 'hemed-unit1-v1';
+// מצב סקירה: true = כל השלבים פתוחים וניתן לדלג בסרטון. להחזרת הנעילה — לשנות ל־false.
+const REVIEW_MODE = true;
+if (!REVIEW_MODE) { const r = document.getElementById('reviewRibbon'); if (r) r.remove(); }
 const CHECKPOINTS = [
 {
 id: 'cp1', time: 783, label: '13:03',
@@ -632,13 +636,13 @@ if (!duration) duration = player.getDuration();
 const t = player.getCurrentTime();
 const cp = nextCheckpoint();
 // לא ניתן לדלג קדימה מעבר למה שכבר נצפה
-if (!state.videoDone && t > state.maxWatched + 3) {
+if (!REVIEW_MODE && !state.videoDone && t > state.maxWatched + 3) {
 player.seekTo(state.maxWatched, true);
 toast('יש לצפות בסרטון ברצף — לא ניתן לדלג קדימה');
 return;
 }
 // עצירה לשאלות
-if (cp && t >= cp.time - 0.3) {
+if (cp && t >= cp.time - 0.3 && !(REVIEW_MODE && t > cp.time + 1.5)) {
 if (t > cp.time + 1.5) player.seekTo(cp.time, true);
 if (!quizOpen) openCheckpoint(cp);
 return;
@@ -775,6 +779,7 @@ const summaryDone = SUMMARY.every((_, k) => state.summary[k]);
 $('#s-summary').classList.toggle('locked', !state.videoDone);
 $('#s-open').classList.toggle('locked', !summaryDone);
 $('#s-finish').classList.toggle('locked', !state.openSent);
+if (REVIEW_MODE) document.querySelectorAll('.card.locked').forEach(c => c.classList.remove('locked'));
 $('#s-finish').classList.toggle('finished', state.finished);
 $('#openSent').hidden = !state.openSent; $('#draftNote').hidden = state.openSent;
 o1.readOnly = o2.readOnly = state.openSent; checkOpen();

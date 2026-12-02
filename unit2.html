@@ -356,6 +356,7 @@ body { font-size: 16px; }
 </style>
 </head>
 <body>
+<div id="reviewRibbon" style="background:#fff4d6;color:#7a5200;text-align:center;font-weight:700;font-size:14px;padding:7px 12px;border-bottom:1px solid #f0d58a">מצב סקירה — כל השלבים פתוחים וניתן לדלג בסרטונים</div>
 <header class="site-header">
   <div class="container">
     <div class="logos">
@@ -501,6 +502,9 @@ body { font-size: 16px; }
 <script>
 /* ================= תוכן היחידה ================= */
 const STORE_KEY = 'hemed-unit2-v1';
+// מצב סקירה: true = כל השלבים פתוחים וניתן לדלג בסרטון. להחזרת הנעילה — לשנות ל־false.
+const REVIEW_MODE = true;
+if (!REVIEW_MODE) { const r = document.getElementById('reviewRibbon'); if (r) r.remove(); }
 
 const STATIONS = [
   { id: 'v1', video: 'C1jjVpUoe9Q', checkpoints: [
@@ -818,12 +822,12 @@ function tick(rt) {
   const st = state.st[rt.cfg.id];
   const t = rt.player.getCurrentTime();
   const cp = nextCheckpoint(rt);
-  if (!st.done && t > st.maxWatched + 3) {
+  if (!REVIEW_MODE && !st.done && t > st.maxWatched + 3) {
     rt.player.seekTo(st.maxWatched, true);
     toast('יש לצפות בסרטון ברצף — לא ניתן לדלג קדימה');
     return;
   }
-  if (cp && t >= cp.time - 0.3) {
+  if (cp && t >= cp.time - 0.3 && !(REVIEW_MODE && t > cp.time + 1.5)) {
     if (t > cp.time + 1.5) rt.player.seekTo(cp.time, true);
     if (!rt.quizOpen) openCheckpoint(rt, cp);
     return;
@@ -1006,12 +1010,13 @@ function refresh() {
   $('#s-dr2').classList.toggle('locked', !flags.dr1);
   $('#s-open').classList.toggle('locked', !flags.dr2);
   $('#s-finish').classList.toggle('locked', !flags.open);
+if (REVIEW_MODE) document.querySelectorAll('.card.locked').forEach(c => c.classList.remove('locked'));
   $('#s-finish').classList.toggle('finished', flags.finish);
 
   ['neria', 'dr1', 'dr2'].forEach(id => {
     const host = document.querySelector(`[data-after="${id}"]`);
     $('.wait-box', host).hidden = S[id].done;
-    $('.after-q', host).hidden = !S[id].done;
+    $('.after-q', host).hidden = !REVIEW_MODE && !S[id].done;
   });
 
   $('#openSent').hidden = !state.openSent; $('#draftNote').hidden = state.openSent;
