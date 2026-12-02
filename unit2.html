@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>יחידה 2 · דמויות המופת של החמ״ד | הדמיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root {
+--primary: #123f56;
+--primary-2: #0f526c;
+--accent: #1aa6b7;
+--accent-soft: #dff5f7;
+--gold: #f4a327;
+--gold-dark: #de8a14;
+--bg: #eef8fa;
+--card: #ffffff;
+--text: #15384a;
+--muted: #56707d;
+--border: #cde8ef;
+--ok: #1f9d6b;
+--ok-soft: #e3f6ee;
+--bad: #d2493f;
+--bad-soft: #fdecea;
+--shadow: 0 20px 55px rgba(18,63,86,.10);
+--shadow-soft: 0 10px 30px rgba(18,63,86,.08);
+--radius-xl: 30px;
+--radius-lg: 22px;
+--radius-md: 16px;
+--container: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+font-family: "Assistant", "Heebo", "Rubik", Arial, sans-serif;
+color: var(--text);
+background: var(--bg);
+line-height: 1.6;
+font-size: 17px;
+}
+button { font: inherit; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 22px; }
+/* ---------- header ---------- */
+.site-header {
+position: sticky; top: 0; z-index: 30;
+background: rgba(255,255,255,.94);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+}
+.site-header .container { display: flex; align-items: center; gap: 16px; height: 72px; }
+.logos { display: flex; gap: 10px; align-items: center; }
+.logos img { height: 40px; width: auto; border-radius: 10px; background: #fff; padding: 3px; border: 1px solid var(--border); }
+.brand-text { line-height: 1.2; }
+.brand-text b { display: block; font-size: 18px; color: var(--primary); }
+.brand-text span { font-size: 13px; color: var(--muted); }
+.header-spacer { flex: 1; }
+.hello { color: var(--muted); font-size: 15px; }
+/* ---------- buttons ---------- */
+.btn {
+border: 0; cursor: pointer; border-radius: 999px; white-space: nowrap; text-decoration: none;
+padding: 12px 24px; font-weight: 700; font-size: 16px;
+display: inline-flex; align-items: center; gap: 8px;
+transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--gold); color: #3b2300; box-shadow: 0 6px 16px rgba(18,63,86,.14); }
+.btn-primary:hover { background: var(--gold-dark); }
+.btn-light { background: var(--accent-soft); color: var(--primary); }
+.btn-light:hover { background: #cdeef2; }
+.btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--border); }
+.btn-small { padding: 8px 16px; font-size: 14px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+/* ---------- unit hero ---------- */
+.unit-hero {
+position: relative; overflow: hidden;
+background: radial-gradient(circle at 15% 20%, #1c6a86 0, transparent 45%), linear-gradient(135deg, var(--primary) 0%, #0b3346 100%);
+color: #fff; padding: 44px 0 56px;
+}
+.unit-hero::before {
+content: "תורה · עם · ארץ · חינוך · שליחות · אחריות · ערכים";
+position: absolute; inset: auto -40px 10px auto; white-space: nowrap;
+font-size: 64px; font-weight: 800; opacity: .05; pointer-events: none;
+}
+.breadcrumbs { font-size: 14px; opacity: .8; margin-bottom: 18px; }
+.breadcrumbs a { color: #fff; text-decoration: none; }
+.unit-badge {
+display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 700; margin-bottom: 10px;
+}
+.unit-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 50px); line-height: 1.1; }
+.unit-hero p { max-width: 720px; margin: 0; font-size: 18px; opacity: .92; }
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.hero-meta span { background: rgba(255,255,255,.1); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+/* ---------- layout ---------- */
+.unit-layout { display: grid; grid-template-columns: minmax(0,1fr) 290px; gap: 28px; margin-top: -26px; padding-bottom: 80px; position: relative; }
+.card {
+background: var(--card); border-radius: var(--radius-xl); box-shadow: var(--shadow-soft);
+border: 1px solid var(--border); padding: 30px; margin-bottom: 24px; position: relative;
+}
+.card h2 { margin: 0 0 6px; font-size: 26px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+.card h2 .ico {
+width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+background: var(--accent-soft); color: var(--primary-2); font-size: 18px; flex: none;
+}
+.card .lead { color: var(--muted); margin: 0 0 18px; }
+.note {
+background: #fff8ec; border: 1px solid #f7d9a6; border-radius: var(--radius-md);
+padding: 14px 18px; margin: 0 0 18px; font-size: 16px;
+}
+.note b { color: #9a5b00; }
+/* locked sections */
+.card.locked > *:not(.lock-veil) { filter: blur(3px); opacity: .45; pointer-events: none; user-select: none; }
+.lock-veil { display: none; }
+.card.locked .lock-veil {
+display: flex; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius-xl);
+align-items: center; justify-content: center; flex-direction: column; gap: 6px; text-align: center;
+color: var(--primary); font-weight: 700; padding: 20px;
+}
+.lock-veil .lock-ico { width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 22px; }
+.lock-veil small { font-weight: 400; color: var(--muted); }
+/* ---------- video stage ---------- */
+.stage {
+position: relative; width: 100%; aspect-ratio: 16 / 9; background: #071f2b;
+border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow);
+}
+.stage #player, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.stage.quiz-open { aspect-ratio: auto; min-height: 660px; }
+.stage:fullscreen { border-radius: 0; aspect-ratio: auto; }
+.video-error {
+position: absolute; inset: 0; z-index: 6; background: #0b2a39; color: #fff;
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+text-align: center; padding: 24px;
+}
+.video-error b { font-size: 20px; }
+.video-error p { margin: 0 0 8px; max-width: 520px; color: #cfe3ea; }
+.fs-btn {
+position: absolute; z-index: 5; top: 12px; left: 12px;
+background: rgba(7,31,43,.7); color: #fff; border: 1px solid rgba(255,255,255,.25);
+border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px;
+}
+.stage.quiz-open .fs-btn { display: none; }
+.quiz-overlay {
+position: absolute; inset: 0; z-index: 10; display: none;
+background: rgba(7,31,43,.82); backdrop-filter: blur(6px);
+overflow-y: auto; padding: 26px;
+}
+.stage.quiz-open .quiz-overlay { display: block; animation: fadeIn .25s ease; }
+.quiz-panel {
+background: #fff; border-radius: var(--radius-lg); max-width: 760px; margin: 0 auto;
+padding: 24px 26px; box-shadow: 0 30px 70px rgba(0,0,0,.35);
+animation: rise .3s ease;
+}
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.quiz-tag { background: var(--accent-soft); color: var(--primary-2); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: block; }
+.dots i.done { background: var(--ok); }
+.dots i.now { background: var(--gold); transform: scale(1.25); }
+.quiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+/* timeline */
+.timeline { margin-top: 16px; direction: ltr; }
+.tl-bar { position: relative; height: 10px; background: var(--accent-soft); border-radius: 999px; }
+.tl-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--primary-2)); border-radius: 999px; transition: width .3s; }
+.tl-mark {
+position: absolute; top: 50%; transform: translate(-50%, -50%);
+width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2.5px solid var(--gold);
+display: grid; place-items: center; font-size: 12px; box-shadow: var(--shadow-soft);
+}
+.tl-mark.done { border-color: var(--ok); background: var(--ok); color: #fff; }
+.tl-label { position: absolute; top: 20px; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; direction: rtl; }
+.tl-info { display: flex; justify-content: space-between; margin-top: 30px; font-size: 14px; color: var(--muted); direction: rtl; }
+/* ---------- questions ---------- */
+.q-text { font-size: 20px; font-weight: 700; margin: 0 0 14px; color: var(--primary); }
+.options { display: grid; gap: 10px; }
+.opt {
+white-space: normal;
+display: flex; align-items: center; gap: 12px; text-align: right; width: 100%;
+background: #f7fcfd; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+padding: 12px 14px; cursor: pointer; color: var(--text); font-size: 17px;
+transition: border-color .15s, background .15s, transform .1s;
+}
+.opt:hover:not([disabled]) { border-color: var(--accent); background: #fff; }
+.opt .letter {
+flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+background: var(--accent-soft); color: var(--primary-2); font-weight: 800; font-size: 15px;
+}
+.opt.correct { border-color: var(--ok); background: var(--ok-soft); animation: pop .3s; }
+.opt.correct .letter { background: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); animation: shake .35s; }
+.opt.wrong .letter { background: var(--bad); color: #fff; }
+.opt[disabled] { cursor: default; }
+.opt.wrong[disabled] { opacity: .75; }
+.feedback { min-height: 26px; margin-top: 12px; font-weight: 700; }
+.feedback.ok { color: var(--ok); }
+.feedback.bad { color: var(--bad); }
+/* table / bricks */
+.brick-tray {
+display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+background: var(--bg); border: 1.5px dashed var(--accent); border-radius: var(--radius-md);
+padding: 12px 14px; margin-bottom: 14px; min-height: 66px;
+}
+.brick-tray small { color: var(--muted); }
+.brick {
+background: var(--gold); color: #3b2300; font-weight: 700; border-radius: 12px;
+padding: 10px 16px; cursor: grab; touch-action: none; user-select: none;
+box-shadow: 0 6px 16px rgba(18,63,86,.18); animation: pop .3s; max-width: 100%;
+}
+.brick.dragging { cursor: grabbing; position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 16px 30px rgba(0,0,0,.25); }
+.brick.nope { animation: shake .35s; }
+.dtable { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 8px; }
+.dtable .th { background: var(--primary); color: #fff; font-weight: 700; border-radius: 12px; padding: 10px; text-align: center; font-size: 15px; }
+.dtable .rh { background: var(--accent-soft); color: var(--primary); font-weight: 700; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; font-size: 15px; }
+.drop {
+min-height: 64px; border: 2px dashed var(--border); border-radius: 12px; background: #fff;
+display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px;
+cursor: pointer; color: var(--muted); font-size: 14px; transition: border-color .15s, background .15s;
+}
+.drop:hover, .drop.hover { border-color: var(--gold); background: #fff8ec; }
+.drop.filled { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--text); font-weight: 700; cursor: default; animation: pop .3s; font-size: 15px; }
+.drop.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .35s; }
+.dtable .corner { background: transparent; }
+/* summary questions inline */
+.q-block { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; background: #fbfeff; }
+.q-block.solved { border-color: #a9e0c8; }
+.q-num { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+textarea {
+width: 100%; min-height: 110px; resize: vertical; font: inherit; color: var(--text);
+border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; background: #fbfeff;
+}
+textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+label.open-q { display: block; font-weight: 700; color: var(--primary); margin: 6px 0 8px; font-size: 18px; }
+.row-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.sent-badge { color: var(--ok); font-weight: 700; }
+.anthem { aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow: hidden; background: #071f2b; }
+.anthem iframe { width: 100%; height: 100%; border: 0; }
+.finish-card { background: linear-gradient(135deg, #fff 0%, #f1fbfc 100%); }
+.done-banner { display: none; text-align: center; padding: 10px 0 0; }
+.done-banner .big { font-size: 48px; }
+.finish-card.finished .done-banner { display: block; animation: rise .4s; }
+.finish-card.finished .finish-actions { display: none; }
+/* ---------- sidebar ---------- */
+.side { position: sticky; top: 92px; align-self: start; }
+.side .card { padding: 22px; }
+.side h3 { margin: 0 0 12px; color: var(--primary); font-size: 18px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li a {
+display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 12px;
+color: var(--text); text-decoration: none; font-size: 15px;
+}
+.steps li a:hover { background: var(--bg); }
+.steps .st {
+width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center;
+border: 2px solid var(--border); font-size: 12px; color: var(--muted); background: #fff;
+}
+.steps li.done .st { background: var(--ok); border-color: var(--ok); color: #fff; }
+.steps li.current .st { border-color: var(--gold); color: var(--gold-dark); }
+.steps li.current a { background: #fff8ec; font-weight: 700; }
+.steps li.locked a { color: var(--muted); }
+.steps .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.progress { height: 8px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; margin: 14px 0 6px; }
+.progress div { height: 100%; width: 0; background: var(--ok); transition: width .4s; }
+.progress-text { font-size: 14px; color: var(--muted); }
+/* ---------- demo tools ---------- */
+.demo {
+position: fixed; bottom: 16px; left: 16px; z-index: 50; direction: rtl;
+background: #1b2b34; color: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.3);
+font-size: 14px; width: 250px; overflow: hidden;
+}
+.demo summary { padding: 10px 14px; cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; }
+.demo summary::-webkit-details-marker { display: none; }
+.demo .demo-body { padding: 0 14px 14px; display: grid; gap: 6px; }
+.demo .demo-body p { margin: 0 0 4px; color: #a9c0cb; font-size: 12px; }
+.demo button { background: #2c4250; color: #fff; border: 0; border-radius: 10px; padding: 7px 10px; cursor: pointer; text-align: right; font-size: 13px; }
+.demo button:hover { background: #3a5667; }
+.demo button.danger { background: #5a2b2b; }
+.toast {
+position: fixed; bottom: 24px; right: 50%; transform: translateX(50%) translateY(30px);
+background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700;
+opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+@media (max-width: 920px) {
+.unit-layout { grid-template-columns: 1fr; }
+.side { position: static; order: -1; }
+.side .steps { display: none; }
+.hello, .brand-text span { display: none; }
+}
+@media (max-width: 600px) {
+body { font-size: 16px; }
+.tl-word { display: none; }
+.brick { white-space: normal; }
+.demo summary span:first-child { font-size: 0; }
+.demo summary span:first-child::before { content: '🛠'; font-size: 16px; }
+.card { padding: 20px; border-radius: 22px; }
+.stage.quiz-open { min-height: 640px; }
+.quiz-overlay { padding: 10px; }
+.quiz-panel { padding: 18px 16px; }
+.q-text { font-size: 18px; }
+.dtable { grid-template-columns: 1fr 1fr; }
+.dtable .corner { display: none; }
+.dtable .rh { grid-column: 1 / -1; justify-content: center; }
+.logos img:nth-child(2) { display: none; }
+.demo { width: auto; left: 8px; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- תוספות יחידה 2 ---------- */
+.unit-hero::before { content: "הרב קוק · הרב צבי יהודה · הרב נריה · הרב דרוקמן · שליחות · אהבת ישראל"; }
+.figure-strip { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.figure-strip span { background: var(--accent-soft); color: var(--primary-2); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 700; }
+.wait-box {
+  margin-top: 18px; border: 1.5px dashed var(--border); border-radius: var(--radius-lg);
+  padding: 18px; text-align: center; color: var(--muted); background: #fbfeff;
+}
+.wait-box b { color: var(--primary); display: block; margin-bottom: 2px; }
+.after-q { margin-top: 18px; }
+.after-q h3 { margin: 0 0 12px; color: var(--primary); font-size: 20px; }
+/* נכון / לא נכון */
+.tf-count { font-size: 14px; color: var(--muted); margin: -6px 0 12px; font-weight: 700; }
+.tf-list { display: grid; gap: 8px; }
+.tf-row {
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  background: #f7fcfd; border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px;
+}
+.tf-row .tf-st { flex: 1; font-size: 16px; }
+.tf-row .tf-btns { display: flex; gap: 6px; flex: none; }
+.tf-btn {
+  border: 1.5px solid var(--border); background: #fff; color: var(--primary); border-radius: 999px;
+  padding: 6px 14px; font-weight: 700; cursor: pointer; font-size: 14px;
+}
+.tf-btn:hover:not([disabled]) { border-color: var(--accent); }
+.tf-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); animation: shake .35s; }
+.tf-btn.correct { border-color: var(--ok); background: var(--ok); color: #fff; }
+.tf-btn[disabled] { cursor: default; }
+.tf-row.ok { border-color: #a9e0c8; background: var(--ok-soft); }
+.tf-row.bad { border-color: var(--bad); }
+.dtable .th.corner-label { background: var(--primary); }
+.open-sub { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
+@media (max-width: 600px) {
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-row .tf-btns { justify-content: flex-start; }
+  .dtable .th.corner-label { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <div class="logos">
+      <img src="data:image/webp;base64,UklGRqgMAABXRUJQVlA4IJwMAACwNgCdASrgAFAAPmkqkUWkIqGYeteAQAaEtgBkLQCvDyl/G/jT7J9b/vv9p/VnBfmV7NP4n9v/Lj53f431EeYH+tHSS8wv7Nftl7yn/F/XT3Of2/1Cv5h/dP//2I3oFeW9+6/wx/2X/t/tB7Tl44fp+YVST/hnzfxe8AL8f/pO8pgA6ujWJ8I8sB5F/mnsDeMhpteu2LyBbQuJ3Nd+mUtM0A5pSx953q0bFfXmW/vmWmzT+yo8Q07XWmyq0EFZFkKkUfo3+3xsY3kSs4DX9erNDZ2VeVRObbZZhLDH2mNpY0IyC+cvkmRqkw4ffy1P9SCTd75W4DPYSe2vUOfIfKHbfx8e5Aj21CeBgcffPSuYgYf/Ahhsj3V7vPMqq2f2XHuaXeHYaDJbDSSQ/9EtyBk1jTQPUsSoxaqS/IATr0J6oTSjzrXr4s4h9DT8jU3NvvypGvOuCXRyWyjRNCbt7ZvJO2yi2dRveaR9Cg1O/G1N91Cj0/UilEWR8teWLRUWsd0s1OakLFYbhULP8m59V2lFrXl1EWQR1sKWjrgr97Gi6Im92sHg7F5FwEUYUuDn0v2jjT1Xq7XjiWnV5yJyIAD+/lXQPFSxG2iaNsPploPkxJAWFOJZg8SHPJTzW5Jz0HjjxvTrgQBu4pIfyf6WrVovOdR8neI9lbBkYGeU/ZsPaj2vl64/Tj+KfvgeoaZjbbybYOb0UOdQOSFLujgLtwPxRvFEXrs1RltQvYbHCekJrVLJfZ7mZ/wP0Bg3SYD7z6k9p/EPhkKgJQpIlnZPTueHeGSubGlSiCMf6WHblp5y05QEF/pb26+409jPkJITkzczh8G3uhmRGeb1xfQhjBDbbAroZw17V0L83DuAyDGgjHXQ/or4+f08wSmgh0DaHnATZ/KMRN+ndIif3grPlXpa7va4inxQ4NDMhbP4UGhVKHNNDOFQdnOO+MbY4TU2pByhoHyt9msDx8zYjk37fE8er5dF1pDnwFMMQ64vH6bqkgAmir9PQHsNxxDUUNm+Fsl03mz+4kwAkybjz5QjeR2rts59iUtbM6qesdLJVBo7NP5ATJI5OZTKUT9adTUAHxjFGdWdjOPLTR/wtfMnufF93obB/hP08ecLcnbsku3um3gOC104HwKJyTAp7wYcwpGXEY6Z7ExsQtYZ7kPXomEB6+Zh4JVXEnnaNv939rP894lz95SGpHNBvr3dbmlBBrDWnH8xt1eusftJ3IEmD+fDRbUlMijB6ROsY3QYdCOvz/0vvFfB3FwjLmKnXEkX5DYB8vGtzmhI9pqODVv3uQpbxNBJjyAYuAirqFJNHQq0cAmW7oQmJZcR542fxCfK4KZUDJjeEF2QFTMcvgbeUv2Wvymh6D8I2ckDDEoNFzMRuoKVGlAJsRsP3Ih7+vcJWbyD5pprL1a/R9xu7U4uQ30R3CR7HRqZaQ9+nXKJibAT3E/9qE50M2IG82JGGkknm35zBse6/zqECi/6Z9sviDtgCnN3qVLn0nnzFtk8GhaV3EJhN8sbbJtw1w7EogkWlxA3mt10Ns6AD9+CfAqtdwoLFlzS4K3ixocBr1Ds9laa9Sbgg9kaGzMEO2RTJKyjFZAfFZeie4eoUnL/n9KBR5b4cSbiP5+KOOMinCnACNsQqLe/yWAcg/SQndDLFEpC81dKKDny0f2Caf0sQt6Nqr7SJhLoqtRVkRX2fDgQ5LvNZiHb4VV3T2eKZ3io8ZUZqPQ1zlTgq/ggn4x5xBsc3EuhreMB9GBk91fve82ZJOH3Vng8rNP65kHnrAy6bNJwhcUcVwjUYEL82YeQ39ox5bHDUkqeVj/FCuRRN/t8oJ/ADl65I5EKvhLzqA/3mlhCT8LkIRxCLIUjSilUPmrK5bLUC4wnEaGKrdgDV8968z0AMh//L+GrugIRuRfrE/IXszWArmxjQ4EwQXTe07wTFAJKojv/jBCc4lPnRR79+Xc5wE6OYndFAX4kqXb9aKq1tmnErKiYLhyPCxSFU4BiGuSXvGlB2+X5t2luFJtrlDVbuqxLfnP5RUAQ44PaCdld8aJXydSk0HOtL0ZNi/uTocm5T33/gNvdfz89doLF6fVz/UPSv9/xSQQPyhvseQk+hP/NWlkTRJgByhKe1W2R7HMORczs+EMzKggSad6tR6GKNckxhRClF2tLqdF/l1J/cinJFCOwcijUdsTbINNWw2yCRqLt+PsCQVHhtFVrgtDePqslPHjlyelYvCkiewbC+VVF8vY9dwotUISUYN9HbZCtvN+WISrBKWk2dvblNl6LAarLAVC2/L3CAWNaaPPY53MePO1KUQl0BCugZgsGLNh2nRu6UV08wtsWu29JTi2oDlrd+q1gK9a+KBs2QDuRKf79BJrmqHuttQd20bJvwRwF5971tSTIPNis7PYO7dxINueSEXJiDV+PfcqCThUhQBeEW3BaNrxcbY0jRCz6GqnbWpH/NEeDbU8zAvFV25HMUyxURiKXPN7b5N5D5xUp+nrmIOln2WJRV/t4r2iuFH7bg4qq/LvkjF/fNm61cD5aC0AsgCD/hRk5mKN+Kr+P3C/vNXHtUyeKcJ2fsW0232TlvCYZWZYEEBKeuXQkrtOk/lbS8NBRysZuFnr1DRqOao3oeegD/l7FAAynQiy/TegP0jQGybjoshjsk2y6zl5n5JnUi3upCGumbmJl7/h1+GulACt+/GdL/nNZpUXX//IVz/598i4+r2Kevtyqn5pIkJ9CeKuBn0DIcmswMNzuCDNaya1I2+hOSyk9y3yxG8e+G+4EdWTotJJ/vPWL/dCDyf82TFbKCBF6uAZN3PhOyg+e+/gGkZ7Zk8BW9/1+jyc2MNOgjRS3V5/ux9egrNKsFcBf6KRkxshFE6DB/gzBOdvH9ovIok6IuT3l3oa43Ra6oR7TYlUNPc/QR6GmDtgqPoY5djjsoTEJwzWsdv/rHvnWl1zNAp6Jp1/Fh3pQr+JC+aswqQcLhZi3WvMZ/Dm2sJjXIXNb4vG/CaLZ/9lyMQ5CDtVvGWWsRBSv1SbZEewO3rsF9Xn1EeN6h33W/rlcaxttNNehkFYURptbbYnn1xMn109wZUkcEjmCMZLG5M4VtvxZK4G1wZnx2XO+n/4HyMLpb/2SCUQaOdqqVL7JdBI3VF0MwYD4Z3NdO+hBfq+uUrPVAmhbzUG2WqMo7bgd4JzRVEJAvipTwD5UzzYHdlMF+a/QCAqiGkseAyz8asyW2DcGm79hzbvsJCpUSZdt2n3ienda1FB7O88nWVyMwUxHo3GsMt/CQ97grVOCV25k9u625JiHZlROxu04SbdNO/e5m19rVa7Fk/z9VwwmgdZYh300D+2wJ/eCaEN6lod65evcz5dLjllS1LZ28Q1IaPYAA6kT72C1si+C47DePYxw0pMUON3h06mFqFu8htegvsrMGXA1wC8tSqBHkQZON0K3oPMJGBbkCLat6oAgNVw08MqYrPrQtqdits+w2PNsPaIxUPHW+1X3kPo/Of5uKW1CZld2EzHfMFIkwxwu3xXOUc+Nd3uFhW2pPq0StkDlAQCCDG/8bssvRZxaY1d6/vPAIferyrT9cSZ5BYpEYihcYMM1CNDveNWTcIVCRRl7AIrRB/fPv5eKpXTEDaqKdgM+jRG5eenYZ/IXm930PAD2oSh/E3Axd3B/g8ML5mHUkpG3na/HfSeWbvzPF9oo3EzYeFGNLSwp8c4uSnIhCeZyCCnfB+dRht+IuAruOGf4lnmdNNOizVno0Eb14dce2jVC0VVXP/NwTo65H9ac2ODBeAFB7372oW75TBVfc81F74ZPjLBw+WGVtCqukQWpsFRoQwSH/Z6UElywxoWeH4EM4jZI4yASt0d9I32W+oV8OBng8iGuxB2O+iOBuSHWlQSW4eIhJoFmCzrjcNoYV1DvHse3UJSmbft8T9vnBWxINP73C+wx3wYxbpRzZy4OiEy0qy7rN4A3OVc5GICYT5mqWC5mGalUKQS2M10vPxD33qpdDtBPh9M/4okj/w/wmhesagkfo1QQygthzCJTsqOXlkTHGvgwx2/eQsCvas5TC7uAUs84FxeI9SCM136fLehu8CUxUPjZ1FOla8Qu+xY18vgI2Cevz3hujqkc8U7QvfnFZ0MTnEO1asxXLIeX39Bqd8UZEZBxunmYATxhtO4EgdJd5c34gSYd5lpX6h7Cr5eLgXx/cuAXrqcA312HH9dDaNsZRNl1Salzt6rkIzuHXBAI/gQChu+A2x6Fblu55IPMyNCubcKkcKdlWdR9zhY84I0okDGUM0xuFGzyieYUvvc0BoRxIqkAAAA=" alt="מכללת שאנן">
+      <img src="data:image/webp;base64,UklGRsYEAABXRUJQVlA4ILoEAAAwGQCdASp3AFAAPm0wlEckIqIhKnFLiIANiWIA0bSiD0SlbZ/buLVQbDD22/mL/Vr9gPeV9Jfnj+kB/wPZJ9AD9gPTC9mLyqtVzUN5YKV7zF5ZemaolfRfgdPDm8g88noT/O/oKg7/K+g22s2U1mMC0j2xlzqWALjPCpu6U2wGvM+WE3RZxpDH5a2e2SYOn/zHU5vlP1zq+NJtREc2roDUReLI9z3zGeFTp7zb3hlMSjq+j2Aws/VDOvJSfFguF3qsJXs/PlFSfPhVX03iNGUkacAA/v+ATUHZ2t61r6zhqm3u+ICFqbveMghnSe1l7WN1xpsDNk0RZ9BuJH0SFjS//STL9CW3w1HggoojEYCR/flQPPaVLAlqqW9ZNICmcueL9S1KnPKsW/emJJ3ri7nWvIFaOi62PMD6itGUKTuHzFN+9MxdPcFvh8LLcj1w4ZFGZ9CxV+SIz2cRejpM+s+2ucusMlGdynnv8tq13xFTXHN4Vv489Oa2SPEIzQrfnpSLQCHz1D4/btDajlHPri2n6kad2qwOyXbuYfGGgQhpEIrITHrMv/IAIA+8MDYnYAO0i7f4wzM3CMBAUKnfZ/6nS+4+4kA5OT/ug1aOjzkSO5tzZ5H8ZbT3kkUVC+5RqSDV149tMSkBFVg/WwaDvASYYQAoz642QaGZXDVe+2+XYXr+vktK8RZI0hPWyI7Uiu6hBNt0YK1p5M+o+OXfXXhkU0X5HhrKQuynSQcaSklfg1F9aSzFcSFzJ90KX5m3YF2iXmu3l/t/SCTvNpsAwcx9YnnwjmS/8T9ODUBQ4WggFa9bLN5N62eEccxVMGbrXMwxPO7kfOhbcsQSupoeOo6yS8gesfFx7zQr9MGrQ/gaiS32uBy970yP56QbBlhekPNpkWWpAg3uE+7T4W8I6wg63Q+wm8Jd2LRgi1Ea5/dmZV/eamF2I/6oD2t+8SD6deXdR0J8wQVnzUGPNJytAcw3UTpIxjtPO5aFoJ4vMgEb7W+15l//Hm+r1T+zj/s/T+V2Pd1oXUmFu2JWSJeEM92B5YDEEo3rQdA7wQ2ZXNY67fAOuAAwk8Ye5nEcMPAEwR6GjL4ls2+Wpa/QaJgi2+4nnixxbdwbthHbzVb16IZ5j9+Gjl4BN0/TitsI/sVT2sA5xC9Vn0yOzadkwVNrnJMKrjGC5YJPCjGAyG9Z5CJecDvJF9Dh5OI3DqR0ui/el8i3uZBM+D5g47tmd8XT9Zc/GNs0zvpoI0X1nxVoipe28BICPyeG4L0j7hrIq7wWzllvGDOBhz7RET9wuDOGcYQpnPxq+tVzqxZClWE9SGDvc/Tj/Plb0mRf1uSy52nH/TL6OlqXDakxT8uspK69EAVZTgIw7v3359KkNjgxwe0NvfUk/GDr6uRz+TcqN271AJz8UjrYZxkYz1BmyZJoR/SULXPa/c+sJHjEA6IghuQXRa9Kf+uV9+O9vgHlhiMKlGRjv7IXAfvkkr8vL4LN6p9Jy+vK4N86wmctv/Xz2NJuf4PzhKx6gE4IlinMcqBlGAjLPS6gZFwX9/DWuJ5CEhni3nFlYf0l0cQAosXgKDh2/a1obKVFR9f/nex3u9AzlWjzInxh+6ggAAAA" alt="החמ״ד">
+    </div>
+    <div class="brand-text"><b>נכנסים לעולם החמ״ד</b><span>משנת החמ״ד · מכללת שאנן</span></div>
+    <div class="header-spacer"></div>
+    <span class="hello">שלום, משתתף/ת</span>
+    <a class="btn btn-light btn-small" href="./">כל היחידות</a>
+  </div>
+</header>
+
+<section class="unit-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="./">ראשי</a> / <a href="./">יחידות הקורס</a> / יחידה 2</nav>
+    <div class="unit-badge">יחידה 02</div>
+    <h1>דמויות המופת של החמ״ד</h1>
+    <p>במפגש זה נערוך היכרות עם דמויות המופת של החמ״ד, ועם השפעתן הברוכה על דרכו של החמ״ד מאז הקמתו ועד היום.</p>
+    <div class="hero-meta"><span>▶ 4 סרטונים</span><span>⏱ כ־50 דקות צפייה</span><span>✎ 16 שאלות בדרך</span><span>▦ טבלת דמויות</span><span>✍ שאלות לסיכום</span></div>
+  </div>
+</section>
+
+<main class="container unit-layout">
+  <div class="main-col">
+
+    <!-- 1. הרב קוק -->
+    <section class="card" id="s-v1">
+      <h2><span class="ico">▶</span>הרב קוק ותלמידיו</h2>
+      <div class="note">
+        מתחילים בסרטון המרכזי של המפגש. <b>יש לצפות בו ברצף</b> — בשתי נקודות הוא ייעצר ותופענה שאלות.
+        כדי להמשיך יש לענות נכון. צפייה נעימה!
+      </div>
+      <div class="station" data-station="v1"></div>
+    </section>
+
+    <!-- 2. טבלת הדמויות -->
+    <section class="card locked" id="s-table">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח בסיום הסרטון על הרב קוק</div>
+      <h2><span class="ico">▦</span>דמויות החמ״ד שהיו קשורות לרב קוק</h2>
+      <p class="lead">בכל פעם תופיע ״לבנה״ אחת. גררו אותה לתא המתאים בטבלה, או לחצו על התא.</p>
+      <div id="tableHost"></div>
+    </section>
+
+    <!-- 3. הרב נריה -->
+    <section class="card locked" id="s-neria">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר השלמת הטבלה</div>
+      <h2><span class="ico">▶</span>הרב משה צבי נריה</h2>
+      <p class="lead">סרטון קצר על הרב נריה, ״אבי ישיבות בני עקיבא״. צפו בו עד הסוף — אחריו תופענה שתי שאלות.</p>
+      <div class="station" data-station="neria"></div>
+      <div class="after" data-after="neria"></div>
+    </section>
+
+    <!-- 4. הרב דרוקמן – סרט -->
+    <section class="card locked" id="s-dr1">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר השאלות על הרב נריה</div>
+      <h2><span class="ico">▶</span>הרב חיים דרוקמן — סיפור חיים</h2>
+      <p class="lead">סרט על חייו ופועלו של הרב דרוקמן זצ״ל. בסיום הצפייה תופיע שאלה.</p>
+      <div class="station" data-station="dr1"></div>
+      <div class="after" data-after="dr1"></div>
+    </section>
+
+    <!-- 5. הרב דרוקמן – בקולו -->
+    <section class="card locked" id="s-dr2">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר הסרט על חיי הרב דרוקמן</div>
+      <h2><span class="ico">▶</span>הרב דרוקמן — בקולו</h2>
+      <p class="lead">עכשיו נשמע את הרב דרוקמן עצמו. הקשיבו למסרים שהוא חוזר אליהם.</p>
+      <div class="station" data-station="dr2"></div>
+      <div class="after" data-after="dr2"></div>
+    </section>
+
+    <!-- 6. שאלות לסיכום -->
+    <section class="card locked" id="s-open">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר הצפייה בכל הסרטונים</div>
+      <h2><span class="ico">✍</span>שאלות לסיכום</h2>
+      <p class="lead">אין כאן תשובה נכונה או שגויה — כתבו במילים שלכם.</p>
+      <label class="open-q" for="open1">1א. מנו שלוש תכונות של הרב דרוקמן שבלטו לכם בכל הלמידה עד כה.</label>
+      <textarea id="open1" placeholder="כתבו כאן..."></textarea>
+      <label class="open-q" for="open2" style="margin-top:18px">1ב. הסבירו: מדוע תכונות אלו הובילו להצלחה הרבה שלו בהובלת מערכת החמ״ד במשך עשרות שנים?</label>
+      <textarea id="open2" placeholder="כתבו כאן..."></textarea>
+      <label class="open-q" for="open3" style="margin-top:18px">2. איזה מטען רוחני את/ה לוקח/ת מהמפגש היום?</label>
+      <textarea id="open3" placeholder="כתבו כאן..."></textarea>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="sendOpen" type="button" disabled>שליחת התשובות</button>
+        <span class="sent-badge" id="openSent" hidden>✓ התשובות נשלחו</span>
+        <small style="color:var(--muted)" id="draftNote">הטיוטה נשמרת אוטומטית</small>
+      </div>
+    </section>
+
+    <!-- 7. סיום -->
+    <section class="card finish-card locked" id="s-finish">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר שליחת שאלות הסיכום</div>
+      <h2><span class="ico">✓</span>סיום המפגש</h2>
+      <p class="lead">הכרנו את הרב קוק, את תלמידיו ואת ממשיכי דרכו — הרב נריה והרב דרוקמן — שעיצבו את פני החמ״ד. דמויות אלו הן חלק מהשפה המשותפת של צוותי החמ״ד, ותפגשו אותן שוב ושוב בבית הספר.</p>
+      <div class="row-actions finish-actions">
+        <button class="btn btn-primary" id="finishBtn" type="button">סיום יחידה 2 ✓</button>
+      </div>
+      <div class="done-banner">
+        <div class="big">🎉</div>
+        <h2 style="justify-content:center">סיימתם את יחידה 2!</h2>
+        <p class="lead">תודה רבה וכל טוב. נתראה ביחידה הבאה.</p>
+        <button class="btn btn-light" type="button" onclick="toast('יחידה 3 נמצאת בבנייה')">מעבר ליחידה 3 ←</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="card">
+      <h3>ביחידה זו</h3>
+      <ul class="steps" id="steps">
+        <li data-step="v1"><a href="#s-v1"><span class="st">1</span><span>הרב קוק ותלמידיו<span class="sub" id="cpSub">2 עצירות לשאלות</span></span></a></li>
+        <li data-step="table"><a href="#s-table"><span class="st">2</span>טבלת הדמויות</a></li>
+        <li data-step="neria"><a href="#s-neria"><span class="st">3</span>הרב נריה</a></li>
+        <li data-step="dr1"><a href="#s-dr1"><span class="st">4</span>הרב דרוקמן — סיפור חיים</a></li>
+        <li data-step="dr2"><a href="#s-dr2"><span class="st">5</span>הרב דרוקמן — בקולו</a></li>
+        <li data-step="open"><a href="#s-open"><span class="st">6</span>שאלות לסיכום</a></li>
+        <li data-step="finish"><a href="#s-finish"><span class="st">7</span>סיום</a></li>
+      </ul>
+      <div class="progress"><div id="progFill"></div></div>
+      <div class="progress-text" id="progText">0 מתוך 7 שלבים הושלמו</div>
+    </div>
+  </aside>
+</main>
+
+<details class="demo" id="demo">
+  <summary><span>🛠 כלי הדגמה</span><span>▾</span></summary>
+  <div class="demo-body">
+    <p>מופיע רק בהדמיה, כדי לבדוק בלי לצפות בכל הסרטונים.</p>
+    <button type="button" data-jump="v1:cp1">הרב קוק: לפני עצירה 1 (11:16)</button>
+    <button type="button" data-jump="v1:cp2">הרב קוק: לפני עצירה 2 (22:39)</button>
+    <button type="button" data-jump="v1:end">הרב קוק: לסוף הסרטון</button>
+    <button type="button" data-jump="neria:end">הרב נריה: לסוף הסרטון</button>
+    <button type="button" data-jump="dr1:end">דרוקמן (סרט): לסוף הסרטון</button>
+    <button type="button" data-jump="dr2:end">דרוקמן (בקולו): לסוף הסרטון</button>
+    <button type="button" class="danger" id="resetBtn">איפוס כל ההתקדמות</button>
+  </div>
+</details>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= תוכן היחידה ================= */
+const STORE_KEY = 'hemed-unit2-v1';
+
+const STATIONS = [
+  { id: 'v1', video: 'C1jjVpUoe9Q', checkpoints: [
+    { id: 'cp1', time: 676, label: '11:16', questions: [
+      { type: 'tf', q: 'לפניכם אחת־עשרה עובדות מחיי הרב קוק. סמנו ליד כל אחת: נכון או לא נכון.',
+        items: [
+          ['נולד בארץ ישראל', false],
+          ['היה הרב הראשי של יפו והמושבות', true],
+          ['נפטר לפני קום המדינה', true],
+          ['היה מורה ומנהל בחמ״ד', false],
+          ['היה בקשר עם החפץ חיים וגדולים אחרים', true],
+          ['נטר טינה והתנקם בשונאים שלו', false],
+          ['חיבר ספרים רבים בהלכה ובאגדה', true],
+          ['ייסד את הרבנות הראשית לישראל', true],
+          ['היה הרב הספרדי של ארץ ישראל', false],
+          ['חיבר את הבגרות הראשונה במחשבת ישראל', false],
+          ['היה ידוע באהבת ישראל גדולה לכל יהודי ויהודי', true]
+        ] }
+    ] },
+    { id: 'cp2', time: 1359, label: '22:39', questions: [
+      { type: 'mc', q: 'מי הם שני תלמידי הרב צבי יהודה שבלטו מאוד בפעילות בחינוך הממלכתי־דתי?',
+        options: ['הרב הנזיר והרב חרל״פ', 'הרב דרוקמן וחנן פורת', 'הרב גורן ואברהם דובדבני', 'הרב נריה והרב דרוקמן'], correct: 3 }
+    ] }
+  ] },
+  { id: 'neria', video: 'r9ub3kU67_I', checkpoints: [] },
+  { id: 'dr1', video: 'W3H4da10c_g', checkpoints: [] },
+  { id: 'dr2', video: 'FethqM0nAEY', checkpoints: [] }
+];
+
+const TABLE = { type: 'table', q: 'השלימו את הטבלה: לכל דמות — מה היה תפקידה, ומה היה הקשר שלה לרב קוק.',
+  corner: 'הדמות', cols: ['התפקיד', 'הקשר לרב קוק'],
+  rows: [
+    { label: 'הרב שלמה גורן', cells: ['מייסד הרבנות הצבאית', 'תלמיד'] },
+    { label: 'הרב צבי יהודה', cells: ['ראש ישיבת מרכז הרב', 'תלמיד ובן'] },
+    { label: 'הרב הרצוג', cells: ['הרב הראשי', 'מחליפו של הרב קוק'] },
+    { label: 'חנן פורת', cells: ['מראשי ההתיישבות', 'תלמיד של בנו'] },
+    { label: 'הרב יעקב מאיר', cells: ['הראשון לציון — חכם באשי', 'שותפו של הרב קוק'] }
+  ] };
+
+const AFTER = {
+  neria: [
+    { type: 'mc', q: 'מי היה האדם בסרטון שמספר שהרב נריה אמר לו ״אל תניח תפילין״?',
+      options: ['הרב זוהר מיכאלי', 'הרב דרוקמן', 'דדי גרואכר', 'הרבנית נריה'], correct: 2 },
+    { type: 'mc', q: 'מה היה המסר החשוב שנאמר בסוף הסרטון, שעלינו ללמוד מהרב נריה?',
+      options: ['ליישב את הארץ', 'לשרת בצבא', 'לא להתייאש', 'לגדול בתורה', 'כל התשובות נכונות'], correct: 2 }
+  ],
+  dr1: [
+    { type: 'mc', q: 'איזה מהנושאים הבאים מופיעים בסרט על הרב דרוקמן? בחרו את התשובה הנכונה ביותר.',
+      options: [
+        'המשפחה שלו, תנועת בני עקיבא, הפעילות בכנסת והדאגה לפנימייה הצבאית',
+        'התורה שלו, החסד שלו, תנועת בני עקיבא, הגיור והכנסת',
+        'הכנסת, הפנימייה הצבאית והכנסת־אורחים',
+        'הגיור, תנועת בני עקיבא, הכנסת־אורחים והפנימייה הצבאית'
+      ], correct: 0 }
+  ],
+  dr2: [
+    { type: 'mc', q: 'מהו לדעתכם המסר המרכזי מכל דבריו של הרב דרוקמן בסרטון זה?',
+      options: [
+        'שזו זכות גדולה להיות חלק ממדינת ישראל',
+        'שזו מצווה גדולה להיות בשמחה תמיד',
+        'שאדם צריך לחיות חיים של שליחות, למען הכלל',
+        'שצריך לאהוב כל יהודי ויהודי בעם ישראל, ממש',
+        'כל התשובות נכונות'
+      ], correct: 2 }
+  ]
+};
+
+/* ================= מצב ושמירה ================= */
+const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
+const blankSt = () => ({ cpDone: {}, cpIndex: {}, maxWatched: 0, lastPos: 0, done: false });
+const blank = () => ({
+  st: Object.fromEntries(STATIONS.map(s => [s.id, blankSt()])),
+  table: false, after: { neria: [], dr1: [], dr2: [] },
+  open1: '', open2: '', open3: '', openSent: false, finished: false
+});
+let state = (() => {
+  const b = blank();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    Object.assign(b, saved);
+    b.st = Object.assign(blank().st, saved.st || {});
+    b.after = Object.assign(blank().after, saved.after || {});
+  } catch (e) {}
+  return b;
+})();
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+const $ = (s, root = document) => root.querySelector(s);
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('show'), 2800);
+}
+const fmt = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ================= רכיבי שאלות ================= */
+function renderMC(q, host, onSolved, solvedAlready) {
+  host.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'q-text'; p.textContent = q.q; host.appendChild(p);
+  const box = document.createElement('div'); box.className = 'options'; host.appendChild(box);
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+  const btns = q.options.map((o, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    b.innerHTML = `<span class="letter">${LETTERS[i]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.addEventListener('click', () => {
+      if (i === q.correct) {
+        b.classList.add('correct'); btns.forEach(x => x.disabled = true);
+        fb.className = 'feedback ok'; fb.textContent = '✓ נכון מאוד!';
+        onSolved();
+      } else {
+        b.classList.add('wrong'); b.disabled = true;
+        fb.className = 'feedback bad'; fb.textContent = '✗ לא מדויק — נסו שוב';
+      }
+    });
+    box.appendChild(b); return b;
+  });
+  host.appendChild(fb);
+  if (solvedAlready) { btns[q.correct].classList.add('correct'); btns.forEach(x => x.disabled = true); fb.className = 'feedback ok'; fb.textContent = '✓ נענתה נכון'; }
+}
+
+function renderTF(q, host, onSolved, solvedAlready) {
+  host.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'q-text'; p.textContent = q.q; host.appendChild(p);
+  const cnt = document.createElement('div'); cnt.className = 'tf-count'; host.appendChild(cnt);
+  const list = document.createElement('div'); list.className = 'tf-list'; host.appendChild(list);
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite'); host.appendChild(fb);
+  const good = new Array(q.items.length).fill(!!solvedAlready);
+  const upd = () => { cnt.textContent = `סומנו נכון: ${good.filter(Boolean).length} מתוך ${q.items.length}`; };
+  q.items.forEach(([text, truth], i) => {
+    const row = document.createElement('div'); row.className = 'tf-row';
+    row.innerHTML = `<span class="tf-st"></span><span class="tf-btns"></span>`;
+    row.firstChild.textContent = `${i + 1}. ${text}`;
+    const mk = (label, val) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tf-btn'; b.textContent = label;
+      b.addEventListener('click', () => {
+        if (val === truth) {
+          b.classList.add('correct'); row.classList.remove('bad'); row.classList.add('ok');
+          row.querySelectorAll('.tf-btn').forEach(x => x.disabled = true);
+          good[i] = true; upd();
+          if (good.every(Boolean)) { fb.className = 'feedback ok'; fb.textContent = '✓ כל ההיגדים סומנו נכון — כל הכבוד!'; onSolved(); }
+          else { fb.className = 'feedback'; fb.textContent = ''; }
+        } else {
+          b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); row.classList.add('bad');
+          setTimeout(() => b.classList.remove('wrong'), 700);
+          fb.className = 'feedback bad'; fb.textContent = '✗ לא מדויק — נסו שוב את ההיגד המסומן';
+        }
+      });
+      return b;
+    };
+    const bt = mk('נכון', true), bf = mk('לא נכון', false);
+    row.lastChild.append(bt, bf);
+    if (solvedAlready) { (truth ? bt : bf).classList.add('correct'); row.classList.add('ok'); bt.disabled = bf.disabled = true; }
+    list.appendChild(row);
+  });
+  upd();
+  if (solvedAlready) { fb.className = 'feedback ok'; fb.textContent = '✓ נענתה נכון'; }
+}
+
+function renderTable(q, host, onSolved, solvedAlready) {
+  host.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'q-text'; p.textContent = q.q; host.appendChild(p);
+  const pieces = shuffle(q.rows.flatMap((r, ri) => r.cells.map((text, ci) => ({ text, ri, ci }))));
+  let idx = solvedAlready ? pieces.length : 0;
+  const tray = document.createElement('div'); tray.className = 'brick-tray'; host.appendChild(tray);
+  const grid = document.createElement('div'); grid.className = 'dtable'; host.appendChild(grid);
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite'); host.appendChild(fb);
+  grid.innerHTML = `<div class="th corner ${q.corner ? 'corner-label' : ''}">${q.corner || ''}</div>` + q.cols.map(c => `<div class="th">${c}</div>`).join('');
+  const cells = [];
+  q.rows.forEach((r, ri) => {
+    const rh = document.createElement('div'); rh.className = 'rh'; rh.textContent = r.label; grid.appendChild(rh);
+    r.cells.forEach((text, ci) => {
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'drop';
+      d.dataset.ri = ri; d.dataset.ci = ci; d.textContent = 'הניחו כאן';
+      d.setAttribute('aria-label', `${r.label} · ${q.cols[ci]}`);
+      if (solvedAlready) { d.classList.add('filled'); d.textContent = text; d.disabled = true; }
+      d.addEventListener('click', () => { if (!d.classList.contains('filled')) place(d); });
+      grid.appendChild(d); cells.push(d);
+    });
+  });
+  let brick;
+  function showBrick(initial) {
+    tray.innerHTML = '';
+    if (idx >= pieces.length) {
+      tray.innerHTML = '<b style="color:var(--ok)">✓ כל הלבנים במקומן — כל הכבוד!</b>';
+      fb.className = 'feedback ok'; fb.textContent = '';
+      if (!initial) onSolved();
+      return;
+    }
+    brick = document.createElement('div'); brick.className = 'brick'; brick.textContent = pieces[idx].text;
+    brick.setAttribute('role', 'note');
+    const hint = document.createElement('small'); hint.textContent = `לבנה ${idx + 1} מתוך ${pieces.length} · גררו אותה לתא המתאים, או לחצו על התא`;
+    tray.appendChild(hint); tray.appendChild(brick);
+    enableDrag(brick);
+  }
+  function place(cell) {
+    const pc = pieces[idx];
+    if (+cell.dataset.ri === pc.ri && +cell.dataset.ci === pc.ci) {
+      cell.classList.add('filled'); cell.textContent = pc.text; cell.disabled = true;
+      fb.className = 'feedback ok'; fb.textContent = '✓ נכון!';
+      idx++; showBrick();
+    } else {
+      cell.classList.remove('bad'); void cell.offsetWidth; cell.classList.add('bad');
+      setTimeout(() => cell.classList.remove('bad'), 600);
+      if (brick) { brick.classList.remove('nope'); void brick.offsetWidth; brick.classList.add('nope'); }
+      fb.className = 'feedback bad'; fb.textContent = '✗ זה לא המקום — נסו תא אחר';
+    }
+  }
+  function enableDrag(el) {
+    let ox = 0, oy = 0, dragging = false, hoverCell = null;
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      dragging = true;
+      // שומרים על גובה המגש כדי שהטבלה לא תקפוץ בזמן הגרירה
+      tray.style.minHeight = tray.offsetHeight + 'px';
+      el.style.width = r.width + 'px';
+      el.classList.add('dragging'); move(e);
+    });
+    el.addEventListener('pointermove', (e) => { if (dragging) move(e); });
+    const end = () => {
+      if (!dragging) return; dragging = false;
+      el.classList.remove('dragging'); el.style.left = el.style.top = el.style.width = '';
+      tray.style.minHeight = '';
+      if (hoverCell) hoverCell.classList.remove('hover');
+      const target = hoverCell; hoverCell = null;
+      if (target && !target.classList.contains('filled')) place(target);
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    function move(e) {
+      el.style.left = (e.clientX - ox) + 'px'; el.style.top = (e.clientY - oy) + 'px';
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const c = under && under.closest ? under.closest('.drop') : null;
+      if (c !== hoverCell) { if (hoverCell) hoverCell.classList.remove('hover'); hoverCell = c && cells.includes(c) ? c : null; if (hoverCell) hoverCell.classList.add('hover'); }
+    }
+  }
+  showBrick(true);
+}
+
+const renderQuestion = (q, host, onSolved, solved) =>
+  q.type === 'table' ? renderTable(q, host, onSolved, solved)
+  : q.type === 'tf' ? renderTF(q, host, onSolved, solved)
+  : renderMC(q, host, onSolved, solved);
+
+/* ================= תחנות וידאו (נגן + עצירות) ================= */
+const RT = {}; // מצב ריצה לכל תחנה
+function buildStations() {
+  STATIONS.forEach(cfg => {
+    const host = document.querySelector(`[data-station="${cfg.id}"]`);
+    host.innerHTML = `
+      <div class="stage">
+        <div class="yt"></div>
+        <button class="fs-btn" type="button">⛶ מסך מלא</button>
+        <div class="quiz-overlay" role="dialog" aria-modal="true" aria-label="שאלות בתוך הסרטון"><div class="quiz-panel"></div></div>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="tl-bar"><div class="tl-fill"></div></div>
+        <div class="tl-info"><span class="tl-status">${cfg.checkpoints.length ? 'הסרטון ייעצר בנקודות המסומנות לשאלות' : 'יש לצפות בסרטון עד סופו'}</span><span class="tl-time">00:00</span></div>
+      </div>`;
+    const stage = $('.stage', host);
+    const ytHost = $('.yt', host); ytHost.id = 'player-' + cfg.id;
+    RT[cfg.id] = { cfg, host, stage, player: null, ready: false, duration: 0, quizOpen: false, activeCp: null, lastSave: 0 };
+    $('.fs-btn', host).addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen && stage.requestFullscreen();
+    });
+  });
+}
+
+function loadYT() {
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+}
+window.onYouTubeIframeAPIReady = function () {
+  Object.values(RT).forEach(rt => {
+    const st = state.st[rt.cfg.id];
+    const vars = { rel: 0, modestbranding: 1, fs: 0, playsinline: 1, hl: 'he', start: Math.floor(st.lastPos || 0) };
+    if (/^https?:/.test(location.protocol)) { vars.origin = location.origin; vars.widget_referrer = location.href; }
+    rt.player = new YT.Player('player-' + rt.cfg.id, {
+      videoId: rt.cfg.video, playerVars: vars,
+      events: {
+        onReady: () => { rt.ready = true; rt.duration = rt.player.getDuration() || 0; buildTimeline(rt); setInterval(() => tick(rt), 250); },
+        onError: (e) => showVideoError(rt, e.data),
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) {
+            if (rt.quizOpen) rt.player.pauseVideo();
+            // רק סרטון אחד מתנגן בכל רגע
+            Object.values(RT).forEach(o => { if (o !== rt && o.ready && o.player.getPlayerState() === YT.PlayerState.PLAYING) o.player.pauseVideo(); });
+          }
+          if (e.data === YT.PlayerState.ENDED) onVideoEnded(rt);
+        }
+      }
+    });
+  });
+};
+
+function showVideoError(rt, code) {
+  const local = location.protocol === 'file:';
+  rt.stage.querySelectorAll('.video-error').forEach(e => e.remove());
+  const box = document.createElement('div'); box.className = 'video-error';
+  box.innerHTML = local
+    ? `<b>הסרטון לא יכול להיטען כשהקובץ נפתח ישירות מהמחשב</b>
+       <p>יוטיוב מחייב שהעמוד ייפתח מאתר (כתובת שמתחילה ב־http). כדי לנסות את ההדמיה: הדביקו את הקוד ב־Google Sites (הטמעה ← קוד), או פתחו אותה דרך שרת מקומי.</p>`
+    : `<b>לא הצלחנו לטעון את הסרטון${code ? ' (קוד ' + code + ')' : ''}</b>
+       <p>נסו לרענן את העמוד. אם הבעיה חוזרת, ייתכן שבעל הסרטון חסם הטמעה באתרים אחרים.</p>`;
+  const a = document.createElement('a'); a.className = 'btn btn-primary btn-small'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://www.youtube.com/watch?v=' + rt.cfg.video; a.textContent = 'פתיחת הסרטון ביוטיוב';
+  box.appendChild(a); rt.stage.appendChild(box);
+}
+
+const nextCheckpoint = (rt) => rt.cfg.checkpoints.find(c => !state.st[rt.cfg.id].cpDone[c.id]);
+
+function tick(rt) {
+  if (!rt.ready || !rt.player.getCurrentTime) return;
+  if (!rt.duration) rt.duration = rt.player.getDuration();
+  const st = state.st[rt.cfg.id];
+  const t = rt.player.getCurrentTime();
+  const cp = nextCheckpoint(rt);
+  if (!st.done && t > st.maxWatched + 3) {
+    rt.player.seekTo(st.maxWatched, true);
+    toast('יש לצפות בסרטון ברצף — לא ניתן לדלג קדימה');
+    return;
+  }
+  if (cp && t >= cp.time - 0.3) {
+    if (t > cp.time + 1.5) rt.player.seekTo(cp.time, true);
+    if (!rt.quizOpen) openCheckpoint(rt, cp);
+    return;
+  }
+  if (t > st.maxWatched && t - st.maxWatched < 3) st.maxWatched = t;
+  st.lastPos = t;
+  if (Date.now() - rt.lastSave > 2000) { save(); rt.lastSave = Date.now(); }
+  updateTimeline(rt, t);
+}
+
+function openCheckpoint(rt, cp) {
+  rt.quizOpen = true; rt.activeCp = cp;
+  if (rt.player.getPlayerState() === YT.PlayerState.PLAYING) rt.player.pauseVideo();
+  if (document.fullscreenElement && document.fullscreenElement !== rt.stage) document.exitFullscreen();
+  rt.stage.classList.add('quiz-open');
+  renderCheckpointQuestion(rt);
+  $('.tl-status', rt.host).textContent = `עצירה לשאלות (${cp.label})`;
+}
+
+function renderCheckpointQuestion(rt) {
+  const cp = rt.activeCp, n = cp.questions.length, st = state.st[rt.cfg.id];
+  const i = Math.min(st.cpIndex[cp.id] || 0, n - 1);
+  const cpNum = rt.cfg.checkpoints.indexOf(cp) + 1;
+  const panel = $('.quiz-panel', rt.host);
+  panel.innerHTML = `
+    <div class="quiz-top">
+      <span class="quiz-tag">⏸ עצירה ${cpNum} מתוך ${rt.cfg.checkpoints.length}${n > 1 ? ` · שאלה ${i + 1} מתוך ${n}` : ''}</span>
+      <span class="dots">${cp.questions.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('')}</span>
+    </div>
+    <div class="q-host"></div>
+    <div class="quiz-foot">
+      <button type="button" class="btn btn-ghost btn-small rewind">↺ חזרה לקטע הקודם בסרטון</button>
+      <button type="button" class="btn btn-primary next-q" hidden></button>
+    </div>`;
+  panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+  $('.quiz-overlay', rt.host).scrollTop = 0;
+  const next = $('.next-q', panel);
+  renderQuestion(cp.questions[i], $('.q-host', panel), () => {
+    st.cpIndex[cp.id] = i + 1; save();
+    next.hidden = false;
+    next.textContent = i + 1 < n ? 'לשאלה הבאה ←' : 'המשך צפייה ▶';
+    next.focus({ preventScroll: true });
+  });
+  next.addEventListener('click', () => { if (i + 1 < n) renderCheckpointQuestion(rt); else closeCheckpoint(rt); });
+  $('.rewind', panel).addEventListener('click', () => {
+    rt.quizOpen = false; rt.stage.classList.remove('quiz-open');
+    rt.player.seekTo(Math.max(0, cp.time - 60), true); rt.player.playVideo();
+    toast('חוזרים דקה אחורה — השאלה תופיע שוב בהגעה לנקודה');
+  });
+}
+
+function closeCheckpoint(rt) {
+  const st = state.st[rt.cfg.id];
+  st.cpDone[rt.activeCp.id] = true; save();
+  rt.quizOpen = false; rt.stage.classList.remove('quiz-open');
+  toast(`כל הכבוד! עברתם את עצירה ${rt.cfg.checkpoints.indexOf(rt.activeCp) + 1}`);
+  rt.activeCp = null; rt.player.playVideo();
+  $('.tl-status', rt.host).textContent = 'הסרטון ייעצר בנקודות המסומנות לשאלות';
+  refresh();
+}
+
+function onVideoEnded(rt) {
+  if (nextCheckpoint(rt)) return;
+  const st = state.st[rt.cfg.id];
+  if (!st.done) {
+    st.done = true; st.maxWatched = rt.duration; save();
+    $('.tl-status', rt.host).textContent = '✓ הצפייה הושלמה';
+    const msg = { v1: 'סיימתם את הסרטון — טבלת הדמויות נפתחה', neria: 'השאלות על הרב נריה נפתחו', dr1: 'השאלה על הסרט נפתחה', dr2: 'השאלה על דברי הרב נפתחה' }[rt.cfg.id];
+    toast(msg);
+    refresh();
+    const target = rt.cfg.id === 'v1' ? $('#s-table') : document.querySelector(`[data-after="${rt.cfg.id}"]`);
+    setTimeout(() => target && target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
+  }
+}
+
+function buildTimeline(rt) {
+  const bar = $('.tl-bar', rt.host), st = state.st[rt.cfg.id];
+  if (!rt.duration) return;
+  bar.querySelectorAll('.tl-mark,.tl-label').forEach(e => e.remove());
+  rt.cfg.checkpoints.forEach((c, k) => {
+    const pct = (c.time / rt.duration) * 100;
+    const m = document.createElement('div'); m.className = 'tl-mark' + (st.cpDone[c.id] ? ' done' : '');
+    m.style.left = pct + '%'; m.textContent = st.cpDone[c.id] ? '✓' : '?';
+    const l = document.createElement('div'); l.className = 'tl-label'; l.style.left = pct + '%'; l.innerHTML = `<span class="tl-word">עצירה ${k + 1} · </span>${c.label}`;
+    bar.appendChild(m); bar.appendChild(l);
+  });
+  if (!rt.cfg.checkpoints.length) $('.tl-info', rt.host).style.marginTop = '10px';
+  if (st.done) $('.tl-status', rt.host).textContent = '✓ הצפייה הושלמה';
+  updateTimeline(rt, st.lastPos || 0);
+}
+function updateTimeline(rt, t) {
+  if (!rt.duration) return;
+  const st = state.st[rt.cfg.id];
+  $('.tl-fill', rt.host).style.width = Math.min(100, (st.maxWatched / rt.duration) * 100) + '%';
+  $('.tl-time', rt.host).textContent = `${fmt(t)} / ${fmt(rt.duration)}`;
+}
+
+/* ================= טבלה, שאלות אחרי סרטון, סיכום ================= */
+function buildTable() {
+  renderTable(TABLE, $('#tableHost'), () => {
+    state.table = true; save(); toast('מצוין! עוברים להכיר את הרב נריה'); refresh();
+    setTimeout(() => $('#s-neria').scrollIntoView({ behavior: 'smooth', block: 'start' }), 700);
+  }, state.table);
+}
+
+function buildAfter() {
+  Object.entries(AFTER).forEach(([id, qs]) => {
+    const host = document.querySelector(`[data-after="${id}"]`);
+    host.innerHTML = `
+      <div class="wait-box"><b>🔒 השאלות ייפתחו בסיום הצפייה</b>יש לצפות בסרטון עד סופו</div>
+      <div class="after-q" hidden><h3>${qs.length > 1 ? 'שאלות על הסרטון' : 'שאלה על הסרטון'}</h3></div>`;
+    const box = $('.after-q', host);
+    qs.forEach((q, i) => {
+      const b = document.createElement('div'); b.className = 'q-block' + (state.after[id][i] ? ' solved' : '');
+      b.innerHTML = `${qs.length > 1 ? `<div class="q-num">שאלה ${i + 1} מתוך ${qs.length}</div>` : ''}<div></div>`;
+      box.appendChild(b);
+      renderQuestion(q, b.lastChild, () => {
+        state.after[id][i] = true; save(); b.classList.add('solved');
+        if (qs.every((_, k) => state.after[id][k])) {
+          toast('כל הכבוד! השלב הבא נפתח'); refresh();
+          const nextSec = { neria: '#s-dr1', dr1: '#s-dr2', dr2: '#s-open' }[id];
+          setTimeout(() => $(nextSec).scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
+        }
+      }, state.after[id][i]);
+    });
+  });
+}
+
+const opens = ['open1', 'open2', 'open3'].map(id => $('#' + id));
+const sendBtn = $('#sendOpen');
+opens.forEach(t => { t.value = state[t.id] || ''; });
+function checkOpen() { sendBtn.disabled = state.openSent || opens.some(t => t.value.trim().length < 3); }
+opens.forEach(t => t.addEventListener('input', () => { state[t.id] = t.value; save(); checkOpen(); }));
+sendBtn.addEventListener('click', () => { state.openSent = true; save(); toast('התשובות נשלחו בהצלחה'); refresh(); });
+$('#finishBtn').addEventListener('click', () => { state.finished = true; save(); refresh(); toast('היחידה הושלמה!'); });
+
+const afterDone = (id) => AFTER[id].every((_, k) => state.after[id][k]);
+
+function refresh() {
+  const S = state.st;
+  const flags = {
+    v1: S.v1.done,
+    table: state.table,
+    neria: S.neria.done && afterDone('neria'),
+    dr1: S.dr1.done && afterDone('dr1'),
+    dr2: S.dr2.done && afterDone('dr2'),
+    open: state.openSent,
+    finish: state.finished
+  };
+  $('#s-table').classList.toggle('locked', !flags.v1);
+  $('#s-neria').classList.toggle('locked', !flags.table);
+  $('#s-dr1').classList.toggle('locked', !flags.neria);
+  $('#s-dr2').classList.toggle('locked', !flags.dr1);
+  $('#s-open').classList.toggle('locked', !flags.dr2);
+  $('#s-finish').classList.toggle('locked', !flags.open);
+  $('#s-finish').classList.toggle('finished', flags.finish);
+
+  ['neria', 'dr1', 'dr2'].forEach(id => {
+    const host = document.querySelector(`[data-after="${id}"]`);
+    $('.wait-box', host).hidden = S[id].done;
+    $('.after-q', host).hidden = !S[id].done;
+  });
+
+  $('#openSent').hidden = !state.openSent; $('#draftNote').hidden = state.openSent;
+  opens.forEach(t => t.readOnly = state.openSent); checkOpen();
+
+  const cps = STATIONS[0].checkpoints;
+  $('#cpSub').textContent = `עצירות שהושלמו: ${cps.filter(c => S.v1.cpDone[c.id]).length} מתוך ${cps.length}`;
+
+  const order = ['v1', 'table', 'neria', 'dr1', 'dr2', 'open', 'finish'];
+  const cur = order.find(k => !flags[k]);
+  document.querySelectorAll('#steps li').forEach(li => {
+    const k = li.dataset.step;
+    li.className = flags[k] ? 'done' : k === cur ? 'current' : 'locked';
+    li.querySelector('.st').textContent = flags[k] ? '✓' : order.indexOf(k) + 1;
+  });
+  const n = order.filter(k => flags[k]).length;
+  $('#progFill').style.width = (n / order.length) * 100 + '%';
+  $('#progText').textContent = `${n} מתוך ${order.length} שלבים הושלמו`;
+  Object.values(RT).forEach(rt => { if (rt.duration) buildTimeline(rt); });
+}
+
+/* ================= כלי הדגמה ================= */
+document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+  const [sid, k] = b.dataset.jump.split(':');
+  const rt = RT[sid];
+  if (!rt || !rt.ready) return toast('הנגן עדיין נטען...');
+  const target = k === 'end' ? rt.duration - 6 : rt.cfg.checkpoints.find(c => c.id === k).time - 6;
+  state.st[sid].maxWatched = Math.max(state.st[sid].maxWatched, target);
+  rt.player.seekTo(target, true); rt.player.playVideo();
+  rt.host.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+$('#resetBtn').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); location.reload(); });
+
+buildStations();
+buildTable();
+buildAfter();
+refresh();
+if (location.protocol === 'file:') Object.values(RT).forEach(rt => showVideoError(rt, 153)); else loadYT();
+</script>
+</body>
+</html>
