@@ -320,11 +320,22 @@ body { font-size: 16px; }
 .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 32px 0 60px; }
 .ucard { display: block; background: #fff; border-radius: 22px; padding: 24px; text-decoration: none; color: inherit; box-shadow: 0 6px 24px rgba(20,40,80,.08); border: 1px solid rgba(20,40,80,.06); transition: transform .15s, box-shadow .15s; }
 a.ucard:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(20,40,80,.14); }
-.ucard h2 { margin: 12px 0 8px; font-size: 22px; }
-.ucard p { margin: 0 0 14px; line-height: 1.6; opacity: .85; }
+.ucard { display: flex; flex-direction: column; }
+.utop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.udate { font-size: 13px; font-weight: 700; opacity: .6; }
+.ucard h2 { margin: 12px 0 8px; font-size: 21px; line-height: 1.35; }
+.ucard p { margin: 0 0 14px; line-height: 1.6; opacity: .85; flex: 1; }
 .umeta { font-size: 14px; opacity: .7; }
-.ustatus { margin-top: 12px; font-weight: 700; font-size: 14px; color: #1f7a4d; }
-.ucard.soon { opacity: .6; }
+.ufoot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; font-weight: 700; }
+.ustatus { color: #1f7a4d; }
+.ugo { color: var(--primary, #1f4e8c); }
+.usoon { opacity: .55; font-weight: 600; }
+.ucard.open { border: 2px solid rgba(31,78,140,.25); }
+.ucard.soon { background: rgba(255,255,255,.6); box-shadow: none; }
+.units-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 32px; }
+.units-head h2 { margin: 0; font-size: 26px; }
+.units-head span { opacity: .7; }
+.units { padding-top: 18px; }
 </style>
 </head>
 <body>
@@ -342,24 +353,56 @@ a.ucard:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(20,40,
 <section class="unit-hero"><div class="container">
 <div class="unit-badge">השתלמות · משנת החמ״ד</div>
 <h1>נכנסים לעולם החמ״ד</h1>
-<p>השתלמות למורים המצטרפים לחינוך הממלכתי־דתי: היכרות עם הרעיונות, הדמויות והערכים שבבסיס החמ״ד. כל יחידה משלבת סרטונים, שאלות בדרך ומשימות סיכום.</p>
+<p>השתלמות למחנכות ולמחנכים המצטרפים לחינוך הממלכתי־דתי: היכרות עם הרעיונות, הדמויות והערכים שבבסיס החמ״ד. כל יחידה משלבת סרטונים, שאלות בדרך ומשימות סיכום, והקורס מסתיים בפרויקט אישי ליישום בכיתה או בגן.</p>
+<div class="hero-meta"><span>▦ 15 מפגשים</span><span>▶ יחידות מקוונות עם סרטונים ושאלות</span><span>✍ פרויקט סיום אישי</span></div>
 </div></section>
-<main class="container"><div class="units">
-<a class="ucard" href="unit1.html" data-key="hemed-unit1">
-  <div class="unit-badge">יחידה 01</div>
-  <h2>מבוא למשנת החמ״ד</h2>
-  <p>היכרות עם הנושאים שנלמד בהשתלמות ועם סגנון הלמידה שילווה אותה.</p>
-  <div class="umeta">▶ סרטון · 35 דקות · ✎ 10 שאלות</div>
-  <div class="ustatus"></div>
-</a>
-<a class="ucard" href="unit2.html" data-key="hemed-unit2">
-  <div class="unit-badge">יחידה 02</div>
-  <h2>דמויות המופת</h2>
-  <p>הרב קוק, הרב צבי יהודה ותלמידיהם — הרב נריה והרב דרוקמן.</p>
-  <div class="umeta">▶ 4 סרטונים · ✎ 16 שאלות · ▦ טבלת דמויות</div>
-  <div class="ustatus"></div>
-</a>
-<div class="ucard soon"><div class="unit-badge">יחידות נוספות</div><h2>בקרוב</h2><p>יחידות ההמשך של ההשתלמות ייפתחו כאן בהדרגה.</p></div>
+<main class="container">
+<div class="units-head"><h2>סילבוס הקורס</h2><span>2 מתוך 15 יחידות פתוחות</span></div>
+<div class="units"><a class="ucard open" href="unit1.html" data-key="hemed-unit1"><div class="utop"><span class="unit-badge">מפגש 01</span><span class="udate">11.3</span></div>
+  <h2>מבוא: מהו חמ״ד?</h2>
+  <p>הכרת חוק החינוך הממלכתי־דתי, חזון המינהל והגדרת הזהות הציונית־דתית במערכת החינוך.</p><div class="umeta">▶ סרטון · 35 דקות · ✎ 10 שאלות</div><div class="ufoot"><span class="ustatus"></span><span class="ugo">כניסה ליחידה ←</span></div></a>
+<a class="ucard open" href="unit2.html" data-key="hemed-unit2"><div class="utop"><span class="unit-badge">מפגש 02</span><span class="udate">18.3</span></div>
+  <h2>דמותו של הרב דרוקמן זצ״ל</h2>
+  <p>סיפור חייו כצומת של שואה ותקומה, ומנהיגות חינוכית המושתתת על אהבת ישראל וקירוב לבבות.</p><div class="umeta">▶ 4 סרטונים · ✎ 16 שאלות · ▦ טבלת דמויות</div><div class="ufoot"><span class="ustatus"></span><span class="ugo">כניסה ליחידה ←</span></div></a>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 03</span><span class="udate">25.3</span></div>
+  <h2>המהפכה של אברהם ליפשיץ: בית חינוך כמשפחה</h2>
+  <p>בית הספר והגן כמקום של שייכות, חסד ואהבה — מעבר להישגים הלימודיים.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 04</span><span class="udate">15.4</span></div>
+  <h2>תורה ועבודה</h2>
+  <p>השילוב בין לימוד תורה לבין מעורבות בחיי המעשה: המדינה, הצבא והאקדמיה.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 05</span><span class="udate">13.5</span></div>
+  <h2>לוח השנה הלאומי־דתי</h2>
+  <p>העמקה במועדי ישראל ובחגי המדינה — יום השואה, יום הזיכרון ויום העצמאות, יום ירושלים — מזווית אמונית.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 06</span><span class="udate">29.4</span></div>
+  <h2>אהבת הארץ וקדושת המדינה</h2>
+  <p>המשמעות הדתית של מדינת ישראל כ״ראשית צמיחת גאולתנו״, והחינוך לאזרחות נאמנה.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 07</span></div>
+  <h2>מושג הממלכתיות</h2>
+  <p>הערך של מוסדות המדינה והמחויבות לכלל ישראל, גם כשיש מחלוקות.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 08</span></div>
+  <h2>נשים בחינוך הדתי</h2>
+  <p>דמויות נשים משפיעות — רבניות ומחנכות — וסוגיית לימוד תורה לנשים, בדגש על נחמה לייבוביץ והשפעתה על הוראת התנ״ך בחמ״ד.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 09</span></div>
+  <h2>אומנות ותרבות בחמ״ד</h2>
+  <p>אומנות חזותית, שירה וספרות; היכרות עם סופרים ומשוררים בחמ״ד בעשורים האחרונים, והתמודדות עם אתגרי צניעות.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 10</span></div>
+  <h2>אתגרי הנוער והוראת תושב״ע בחמ״ד</h2>
+  <p>הוראת תורה שבעל פה בחמ״ד מתוך יכולת להישיר מבט למצב הנוער ולדבר איתו באשר הוא שם.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 11</span></div>
+  <h2>החמ״ד אל מול שאלת הרוע בעולם</h2>
+  <p>שאלת הרע במחשבת ישראל, והמשברים שעברו על עם ישראל במאה האחרונה — לצד כוחות הצמיחה.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 12</span></div>
+  <h2>שירות משמעותי ותרומה</h2>
+  <p>הכנה לחיים של נתינה — שירות לאומי או צבאי — כחלק מרצף חינוכי שמתחיל כבר בגן.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 13</span></div>
+  <h2>שורשים רעיוניים: הרב קוק</h2>
+  <p>טעימה ממשנת הרב קוק: אחדות ישראל, הקדושה שבחול והאמונה בטוב שבאדם.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 14</span></div>
+  <h2>אתגרים ומודרנה</h2>
+  <p>עולם המסכים, הרשתות החברתיות והערכים המשתנים — מתוך עולם התורה.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
+<div class="ucard soon"><div class="utop"><span class="unit-badge">מפגש 15</span></div>
+  <h2>סיכום: בונים קומה נוספת</h2>
+  <p>סיכום הקורס, גיבוש זהות המחנכת בחמ״ד והצגת פרויקט סיום אישי — יוזמה קטנה ליישום בכיתה או בגן.</p><div class="ufoot"><span class="usoon">ייפתח בהמשך</span></div></div>
 </div></main>
 <script>
 document.querySelectorAll('.ucard[data-key]').forEach(function (c) {
