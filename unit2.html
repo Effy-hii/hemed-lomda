@@ -350,6 +350,9 @@ body { font-size: 16px; }
   .tf-row .tf-btns { justify-content: flex-start; }
   .dtable .th.corner-label { display: none; }
 }
+.name-label { display:block; font-weight:700; margin: 4px 0 8px; }
+.name-input { width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid rgba(20,40,80,.18); border-radius:12px; font:inherit; font-size:16px; margin-bottom:20px; background:#fff; }
+.name-input:focus { outline:none; border-color:#2b6cb0; box-shadow:0 0 0 3px rgba(43,108,176,.15); }
 </style>
 </head>
 <body>
@@ -429,7 +432,9 @@ body { font-size: 16px; }
       <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר הצפייה בכל הסרטונים</div>
       <h2><span class="ico">✍</span>שאלות לסיכום</h2>
       <p class="lead">אין כאן תשובה נכונה או שגויה — כתבו במילים שלכם.</p>
-      <label class="open-q" for="open1">1א. מנו שלוש תכונות של הרב דרוקמן שבלטו לכם בכל הלמידה עד כה.</label>
+      <label class="name-label" for="teacherName">שם מלא</label>
+<input id="teacherName" class="name-input" type="text" autocomplete="name" maxlength="80" placeholder="השם שלכם, כדי שהמנחה ידע מי כתב">
+<label class="open-q" for="open1">1א. מנו שלוש תכונות של הרב דרוקמן שבלטו לכם בכל הלמידה עד כה.</label>
       <textarea id="open1" placeholder="כתבו כאן..."></textarea>
       <label class="open-q" for="open2" style="margin-top:18px">1ב. הסבירו: מדוע תכונות אלו הובילו להצלחה הרבה שלו בהובלת מערכת החמ״ד במשך עשרות שנים?</label>
       <textarea id="open2" placeholder="כתבו כאן..."></textarea>
@@ -948,11 +953,38 @@ function buildAfter() {
 }
 
 const opens = ['open1', 'open2', 'open3'].map(id => $('#' + id));
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxs2quYTFX59LiuTi4MG7RWOHbvaTz9X80_MBR1w1oJOf4leqb1rL-Dx-0kJzeQY9R-/exec';
+const UNIT_LABEL = 'יחידה 2';
+const NAME_KEY = 'hemed-teacher-name';
+const nameEl = $('#teacherName');
+let sending = false;
+nameEl.value = localStorage.getItem(NAME_KEY) || '';
+function showHello() { const h = document.querySelector('.hello'); if (h && nameEl.value.trim()) h.textContent = 'שלום, ' + nameEl.value.trim(); }
+showHello();
+nameEl.addEventListener('input', () => { localStorage.setItem(NAME_KEY, nameEl.value); showHello(); checkOpen(); });
+async function sendAnswers() {
+  if (sending || state.openSent) return;
+  const answers = [...document.querySelectorAll('#s-open textarea')].map(t => {
+    const l = document.querySelector('label[for="' + t.id + '"]');
+    return { q: l ? l.textContent.trim() : t.id, a: t.value.trim() };
+  });
+  sending = true; sendBtn.textContent = 'שולח...'; checkOpen();
+  try {
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ unit: UNIT_LABEL, name: nameEl.value.trim(), answers }) });
+    state.openSent = true; save(); toast('התשובות נשלחו בהצלחה'); nameEl.readOnly = true;
+  } catch (err) {
+    toast('השליחה נכשלה — בדקו את החיבור לאינטרנט ונסו שוב');
+  } finally {
+    sending = false; sendBtn.textContent = 'שליחת התשובות'; refresh();
+  }
+}
+if (state.openSent) nameEl.readOnly = true;
 const sendBtn = $('#sendOpen');
 opens.forEach(t => { t.value = state[t.id] || ''; });
-function checkOpen() { sendBtn.disabled = state.openSent || opens.some(t => t.value.trim().length < 3); }
+function checkOpen() { sendBtn.disabled = state.openSent || sending || nameEl.value.trim().length < 2 || opens.some(t => t.value.trim().length < 3); }
 opens.forEach(t => t.addEventListener('input', () => { state[t.id] = t.value; save(); checkOpen(); }));
-sendBtn.addEventListener('click', () => { state.openSent = true; save(); toast('התשובות נשלחו בהצלחה'); refresh(); });
+sendBtn.addEventListener('click', sendAnswers);
 $('#finishBtn').addEventListener('click', () => { state.finished = true; save(); refresh(); toast('היחידה הושלמה!'); });
 
 const afterDone = (id) => AFTER[id].every((_, k) => state.after[id][k]);
