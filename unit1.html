@@ -44,6 +44,7 @@ font-size: 17px;
 }
 button { font: inherit; }
 .container { max-width: var(--container); margin: 0 auto; padding: 0 22px; }
+
 /* ---------- header ---------- */
 .site-header {
 position: sticky; top: 0; z-index: 30;
@@ -59,6 +60,7 @@ border-bottom: 1px solid var(--border);
 .brand-text span { font-size: 13px; color: var(--muted); }
 .header-spacer { flex: 1; }
 .hello { color: var(--muted); font-size: 15px; }
+
 /* ---------- buttons ---------- */
 .btn {
 border: 0; cursor: pointer; border-radius: 999px; white-space: nowrap; text-decoration: none;
@@ -74,10 +76,11 @@ transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opa
 .btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--border); }
 .btn-small { padding: 8px 16px; font-size: 14px; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
 /* ---------- unit hero ---------- */
 .unit-hero {
 position: relative; overflow: hidden;
-background: radial-gradient(circle at 15% 20%, #1c6a86 0, transparent 45%), linear-gradient(135deg, var(--primary) 0%, #0b3346 100%);
+background: linear-gradient(160deg, var(--primary) 0%, #0d3549 100%);
 color: #fff; padding: 44px 0 56px;
 }
 .unit-hero::before {
@@ -95,6 +98,7 @@ border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 700; marg
 .unit-hero p { max-width: 720px; margin: 0; font-size: 18px; opacity: .92; }
 .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .hero-meta span { background: rgba(255,255,255,.1); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
 /* ---------- layout ---------- */
 .unit-layout { display: grid; grid-template-columns: minmax(0,1fr) 290px; gap: 28px; margin-top: -26px; padding-bottom: 80px; position: relative; }
 .card {
@@ -112,6 +116,7 @@ background: #fff8ec; border: 1px solid #f7d9a6; border-radius: var(--radius-md);
 padding: 14px 18px; margin: 0 0 18px; font-size: 16px;
 }
 .note b { color: #9a5b00; }
+
 /* locked sections */
 .card.locked > *:not(.lock-veil) { filter: blur(3px); opacity: .45; pointer-events: none; user-select: none; }
 .lock-veil { display: none; }
@@ -122,6 +127,7 @@ color: var(--primary); font-weight: 700; padding: 20px;
 }
 .lock-veil .lock-ico { width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 22px; }
 .lock-veil small { font-weight: 400; color: var(--muted); }
+
 /* ---------- video stage ---------- */
 .stage {
 position: relative; width: 100%; aspect-ratio: 16 / 9; background: #071f2b;
@@ -143,6 +149,7 @@ background: rgba(7,31,43,.7); color: #fff; border: 1px solid rgba(255,255,255,.2
 border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px;
 }
 .stage.quiz-open .fs-btn { display: none; }
+
 .quiz-overlay {
 position: absolute; inset: 0; z-index: 10; display: none;
 background: rgba(7,31,43,.82); backdrop-filter: blur(6px);
@@ -151,7 +158,7 @@ overflow-y: auto; padding: 26px;
 .stage.quiz-open .quiz-overlay { display: block; animation: fadeIn .25s ease; }
 .quiz-panel {
 background: #fff; border-radius: var(--radius-lg); max-width: 760px; margin: 0 auto;
-padding: 24px 26px; box-shadow: 0 30px 70px rgba(0,0,0,.35);
+padding: 24px 26px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
 animation: rise .3s ease;
 }
 .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -161,14 +168,16 @@ animation: rise .3s ease;
 .dots i.done { background: var(--ok); }
 .dots i.now { background: var(--gold); transform: scale(1.25); }
 .quiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
 /* timeline */
 .timeline { margin-top: 16px; direction: ltr; }
 .tl-bar { position: relative; height: 10px; background: var(--accent-soft); border-radius: 999px; }
-.tl-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--primary-2)); border-radius: 999px; transition: width .3s; }
+.tl-fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), var(--primary-2)); border-radius: 999px; transform: scaleX(0); transform-origin: left center; transition: transform .3s; }
 .tl-mark {
 position: absolute; top: 50%; transform: translate(-50%, -50%);
 width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2.5px solid var(--gold);
@@ -176,7 +185,33 @@ display: grid; place-items: center; font-size: 12px; box-shadow: var(--shadow-so
 }
 .tl-mark.done { border-color: var(--ok); background: var(--ok); color: #fff; }
 .tl-label { position: absolute; top: 20px; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; direction: rtl; }
-.tl-info { display: flex; justify-content: space-between; margin-top: 30px; font-size: 14px; color: var(--muted); direction: rtl; }
+.tl-info { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: var(--muted); direction: rtl; }
+
+.name-label { display:block; font-weight:700; margin: 4px 0 8px; }
+.name-input { width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid rgba(20,40,80,.18); border-radius:12px; font:inherit; font-size:16px; margin-bottom:20px; background:#fff; }
+.name-input:focus { outline:none; border-color:#2b6cb0; box-shadow:0 0 0 3px rgba(43,108,176,.15); }
+
+/* clips */
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 16px; }
+.clip-chip {
+display: flex; align-items: center; gap: 10px; text-align: right; cursor: pointer;
+background: #f7fcfd; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+padding: 10px 12px; color: var(--text); transition: border-color .15s, background .15s;
+}
+.clip-chip:hover:not(.locked) { border-color: var(--accent); background: #fff; }
+.clip-chip .n {
+flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+background: var(--accent-soft); color: var(--primary-2); font-weight: 800; font-size: 14px;
+}
+.clip-chip .txt { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.clip-chip .txt b { font-size: 15px; color: var(--primary); }
+.clip-chip .txt span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clip-chip .txt small { font-weight: 400; color: var(--muted); }
+.clip-chip.current { border-color: var(--gold); background: #fff8ec; }
+.clip-chip.current .n { background: var(--gold); color: #3b2300; }
+.clip-chip.done .n { background: var(--ok); color: #fff; }
+.clip-chip.locked { cursor: not-allowed; opacity: .6; }
+
 /* ---------- questions ---------- */
 .q-text { font-size: 20px; font-weight: 700; margin: 0 0 14px; color: var(--primary); }
 .options { display: grid; gap: 10px; }
@@ -201,6 +236,7 @@ background: var(--accent-soft); color: var(--primary-2); font-weight: 800; font-
 .feedback { min-height: 26px; margin-top: 12px; font-weight: 700; }
 .feedback.ok { color: var(--ok); }
 .feedback.bad { color: var(--bad); }
+
 /* table / bricks */
 .brick-tray {
 display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
@@ -227,10 +263,12 @@ cursor: pointer; color: var(--muted); font-size: 14px; transition: border-color 
 .drop.filled { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--text); font-weight: 700; cursor: default; animation: pop .3s; font-size: 15px; }
 .drop.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .35s; }
 .dtable .corner { background: transparent; }
+
 /* summary questions inline */
 .q-block { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; background: #fbfeff; }
 .q-block.solved { border-color: #a9e0c8; }
 .q-num { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+
 textarea {
 width: 100%; min-height: 110px; resize: vertical; font: inherit; color: var(--text);
 border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; background: #fbfeff;
@@ -239,13 +277,16 @@ textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
 label.open-q { display: block; font-weight: 700; color: var(--primary); margin: 6px 0 8px; font-size: 18px; }
 .row-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
 .sent-badge { color: var(--ok); font-weight: 700; }
+
 .anthem { aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow: hidden; background: #071f2b; }
 .anthem iframe { width: 100%; height: 100%; border: 0; }
+
 .finish-card { background: linear-gradient(135deg, #fff 0%, #f1fbfc 100%); }
 .done-banner { display: none; text-align: center; padding: 10px 0 0; }
 .done-banner .big { font-size: 48px; }
 .finish-card.finished .done-banner { display: block; animation: rise .4s; }
 .finish-card.finished .finish-actions { display: none; }
+
 /* ---------- sidebar ---------- */
 .side { position: sticky; top: 92px; align-self: start; }
 .side .card { padding: 22px; }
@@ -266,8 +307,9 @@ border: 2px solid var(--border); font-size: 12px; color: var(--muted); backgroun
 .steps li.locked a { color: var(--muted); }
 .steps .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
 .progress { height: 8px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; margin: 14px 0 6px; }
-.progress div { height: 100%; width: 0; background: var(--ok); transition: width .4s; }
+.progress div { height: 100%; background: var(--ok); transform: scaleX(0); transform-origin: right center; transition: transform .4s; }
 .progress-text { font-size: 14px; color: var(--muted); }
+
 /* ---------- demo tools ---------- */
 .demo {
 position: fixed; bottom: 16px; left: 16px; z-index: 50; direction: rtl;
@@ -281,12 +323,14 @@ font-size: 14px; width: 250px; overflow: hidden;
 .demo button { background: #2c4250; color: #fff; border: 0; border-radius: 10px; padding: 7px 10px; cursor: pointer; text-align: right; font-size: 13px; }
 .demo button:hover { background: #3a5667; }
 .demo button.danger { background: #5a2b2b; }
+
 .toast {
 position: fixed; bottom: 24px; right: 50%; transform: translateX(50%) translateY(30px);
 background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700;
 opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; box-shadow: var(--shadow);
 }
 .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+
 @media (max-width: 920px) {
 .unit-layout { grid-template-columns: 1fr; }
 .side { position: static; order: -1; }
@@ -295,7 +339,7 @@ opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; box-shadow: 
 }
 @media (max-width: 600px) {
 body { font-size: 16px; }
-.tl-word { display: none; }
+.clips { grid-template-columns: 1fr; }
 .brick { white-space: normal; }
 .demo summary span:first-child { font-size: 0; }
 .demo summary span:first-child::before { content: '🛠'; font-size: 16px; }
@@ -311,13 +355,11 @@ body { font-size: 16px; }
 .demo { width: auto; left: 8px; bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-.name-label { display:block; font-weight:700; margin: 4px 0 8px; }
-.name-input { width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid rgba(20,40,80,.18); border-radius:12px; font:inherit; font-size:16px; margin-bottom:20px; background:#fff; }
-.name-input:focus { outline:none; border-color:#2b6cb0; box-shadow:0 0 0 3px rgba(43,108,176,.15); }
 </style>
 </head>
 <body>
 <div id="reviewRibbon" style="background:#fff4d6;color:#7a5200;text-align:center;font-weight:700;font-size:14px;padding:7px 12px;border-bottom:1px solid #f0d58a">מצב סקירה — כל השלבים פתוחים וניתן לדלג בסרטונים</div>
+
 <header class="site-header">
 <div class="container">
 <div class="logos">
@@ -330,49 +372,47 @@ body { font-size: 16px; }
 <a class="btn btn-light btn-small" href="./">כל היחידות</a>
 </div>
 </header>
+
 <section class="unit-hero">
 <div class="container">
 <nav class="breadcrumbs"><a href="./">ראשי</a> / <a href="./">יחידות הקורס</a> / יחידה 1</nav>
 <div class="unit-badge">יחידה 01</div>
 <h1>מבוא למשנת החמ״ד</h1>
 <p>ברוכים הבאים, ושמחים שאתם איתנו. ביחידה זו נערוך מבוא לנושאים שאותם נלמד בהשתלמות ׳משנת־החמ״ד׳, וכן נכיר את סגנון הלמידה הייחודי שילווה השתלמות זו. מוכנים לצאת לדרך? יצאנו!</p>
-<div class="hero-meta"><span>▶ סרטון · 35 דקות</span><span>✎ 10 שאלות בדרך</span><span>✍ 2 שאלות פתוחות</span></div>
+<div class="hero-meta"><span>⏱ כשעתיים</span><span>▶ 3 סרטונים קצרים</span><span>✎ שאלות בסוף כל סרטון</span><span>✍ 2 שאלות פתוחות</span></div>
 </div>
 </section>
+
 <main class="container unit-layout">
 <div class="main-col">
+
 <!-- VIDEO -->
 <section class="card" id="s-video">
-<h2><span class="ico">▶</span>צפייה בסרטון</h2>
+<h2><span class="ico">▶</span>צפייה בסרטונים</h2>
 <div class="note">
-לפניכם סרטון באורך של 35 דקות. <b>עליכם לצפות בכולו</b> — באמצע הסרטון תהיינה שאלות על מה שנאמר בו.
-כדי להתקדם יהיה עליכם לענות נכון על השאלות. צפייה נעימה!
+היחידה מחולקת ל־3 סרטונים קצרים. <b>צפו בכל סרטון עד סופו</b> — בסוף כל סרטון תופענה שאלות על מה שנאמר בו,
+וכדי לעבור לסרטון הבא יהיה עליכם לענות נכון. צפייה נעימה!
 </div>
+<div class="clips" id="clips" role="tablist" aria-label="סרטוני היחידה"></div>
 <div class="stage" id="stage">
 <div id="player"></div>
 <button class="fs-btn" id="fsBtn" type="button">⛶ מסך מלא</button>
-<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="שאלות בתוך הסרטון">
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="שאלות בסוף הסרטון">
 <div class="quiz-panel" id="quizPanel"></div>
 </div>
 </div>
 <div class="timeline" aria-hidden="true">
-<div class="tl-bar" id="tlBar"><div class="tl-fill" id="tlFill"></div></div>
-<div class="tl-info"><span id="tlStatus">הסרטון ייעצר בנקודות המסומנות לשאלות</span><span id="tlTime">00:00 / 35:00</span></div>
+<div class="tl-bar"><div class="tl-fill" id="tlFill"></div></div>
+<div class="tl-info"><span id="tlStatus"></span><span id="tlTime"></span></div>
 </div>
 </section>
-<!-- SUMMARY QUESTIONS -->
-<section class="card locked" id="s-summary">
-<div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח בסיום הסרטון<small>יש לצפות בסרטון עד סופו ולענות על השאלות שבתוכו</small></div>
-<h2><span class="ico">✓</span>שאלות בסיום הסרטון</h2>
-<p class="lead">ענו נכון על שתי השאלות כדי להמשיך.</p>
-<div id="summaryHost"></div>
-</section>
+
 <!-- OPEN QUESTIONS -->
 <section class="card locked" id="s-open">
-<div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר שאלות הסיום</div>
+<div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר הסרטון השלישי<small>יש לצפות בשלושת הסרטונים ולענות על השאלות שבסוף כל אחד</small></div>
 <h2><span class="ico">✍</span>שאלות פתוחות</h2>
 <p class="lead">אין כאן תשובה נכונה או שגויה — כתבו במילים שלכם.</p>
-<label class="name-label" for="teacherName">שם מלא</label>
+<label class="name-label" for="teacherName">
 <input id="teacherName" class="name-input" type="text" autocomplete="name" maxlength="80" placeholder="השם שלכם, כדי שהמנחה ידע מי כתב">
 <label class="open-q" for="open1">1. רשמו דבר אחד שהתחדש לכם בסיום מפגש זה.</label>
 <textarea id="open1" placeholder="כתבו כאן..."></textarea>
@@ -384,6 +424,7 @@ body { font-size: 16px; }
 <small style="color:var(--muted)" id="draftNote">הטיוטה נשמרת אוטומטית</small>
 </div>
 </section>
+
 <!-- ANTHEM + FINISH -->
 <section class="card finish-card locked" id="s-finish">
 <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר שליחת השאלות הפתוחות</div>
@@ -401,43 +442,47 @@ body { font-size: 16px; }
 </div>
 </section>
 </div>
+
 <!-- SIDEBAR -->
 <aside class="side">
 <div class="card">
 <h3>ביחידה זו</h3>
 <ul class="steps" id="steps">
-<li data-step="video"><a href="#s-video"><span class="st">1</span><span>צפייה בסרטון<span class="sub" id="cpSub">2 עצירות לשאלות</span></span></a></li>
-<li data-step="summary"><a href="#s-summary"><span class="st">2</span>שאלות סיום</a></li>
-<li data-step="open"><a href="#s-open"><span class="st">3</span>שאלות פתוחות</a></li>
-<li data-step="finish"><a href="#s-finish"><span class="st">4</span>המנון וסיום</a></li>
+<li data-step="clip0"><a href="#s-video"><span class="st">1</span><span>סרטון 1<span class="sub">החינוך בעם ישראל</span></span></a></li>
+<li data-step="clip1"><a href="#s-video"><span class="st">2</span><span>סרטון 2<span class="sub">חינוך חובה וזרמי החינוך</span></span></a></li>
+<li data-step="clip2"><a href="#s-video"><span class="st">3</span><span>סרטון 3<span class="sub">החמ״ד היום</span></span></a></li>
+<li data-step="open"><a href="#s-open"><span class="st">4</span>שאלות פתוחות</a></li>
+<li data-step="finish"><a href="#s-finish"><span class="st">5</span>המנון וסיום</a></li>
 </ul>
 <div class="progress"><div id="progFill"></div></div>
-<div class="progress-text" id="progText">0 מתוך 4 שלבים הושלמו</div>
+<div class="progress-text" id="progText">0 מתוך 5 שלבים הושלמו</div>
 </div>
 </aside>
 </main>
+
 <details class="demo" id="demo">
 <summary><span>🛠 כלי הדגמה</span><span>▾</span></summary>
 <div class="demo-body">
-<p>מופיע רק בהדמיה, כדי לבדוק בלי לצפות 35 דקות.</p>
-<button type="button" data-jump="cp1">קפיצה לפני עצירה 1 (13:03)</button>
-<button type="button" data-jump="cp2">קפיצה לפני עצירה 2 (22:02)</button>
-<button type="button" data-jump="end">קפיצה לסוף הסרטון</button>
+<p>מופיע רק בהדמיה, כדי לבדוק בלי לצפות בכל הסרטונים.</p>
+<button type="button" id="jumpEnd">קפיצה לסוף הסרטון הנוכחי</button>
 <button type="button" class="danger" id="resetBtn">איפוס כל ההתקדמות</button>
 </div>
 </details>
+
 <div class="toast" id="toast"></div>
+
 <script>
 /* ================= תוכן היחידה ================= */
 const VIDEO_ID = 'f9GGjyiowI8';
 const ANTHEM_ID = 'R-1tSBDnIUA';
-const STORE_KEY = 'hemed-unit1-v1';
-// מצב סקירה: true = כל השלבים פתוחים וניתן לדלג בסרטון. להחזרת הנעילה — לשנות ל־false.
+const STORE_KEY = 'hemed-unit1-v2';
 const REVIEW_MODE = true;
 if (!REVIEW_MODE) { const r = document.getElementById('reviewRibbon'); if (r) r.remove(); }
-const CHECKPOINTS = [
+
+/* הסרטון המלא מחולק וירטואלית לשלושה קטעים: כל קטע מתנגן בנפרד, והשאלות מופיעות בסופו */
+const CLIPS = [
 {
-id: 'cp1', time: 783, label: '13:03',
+title: 'החינוך בעם ישראל', start: 0, end: 783,
 questions: [
 { type: 'mc', q: 'על מי נאמר ״כי ידעתיו אשר יצווה את בניו ואת ביתו אחריו״?',
 options: ['קורח ועדתו', 'אברהם אבינו', 'משה רבינו', 'יהושע בן גמלא'], correct: 1 },
@@ -458,7 +503,7 @@ rows: [
 ]
 },
 {
-id: 'cp2', time: 1322, label: '22:02',
+title: 'חינוך חובה וזרמי החינוך', start: 783, end: 1322,
 questions: [
 { type: 'mc', q: 'מי היה שר החינוך הראשון, ואחר כך גם הנשיא השלישי של מדינת ישראל?',
 options: ['זלמן שז״ר', 'אפרים קציר', 'דוד בן גוריון', 'חיים ויצמן'], correct: 0 },
@@ -471,19 +516,24 @@ options: ['את הזרם של תנועת המזרחי', 'את הזרם של אג
 { type: 'mc', q: 'מדוע קמה ועדת פרומקין?',
 options: ['כי בן גוריון העדיף את החינוך האגודאי', 'כי זלמן שז״ר חייב את העולים להצטרף לחמ״ד', 'כי במחנות העולים לא יכלו לבחור מערכת חינוך, ואולצו ללמוד בזרם הכללי', 'כי במחנות העולים לא יכלו לבחור מערכת חינוך, ואולצו ללמוד בזרם ההתיישבותי', 'אף תשובה איננה נכונה'], correct: 2 }
 ]
-}
-];
-const SUMMARY = [
+},
+{
+title: 'החמ״ד היום', start: 1322, end: null,
+questions: [
 { type: 'mc', q: 'מה הם הדברים הייחודיים שיש למערכת החמ״ד?',
 options: ['המנון, חזון, אבני דרך חינוכיות ודמויות מופת', 'אתר, מפקחים, מנהלים ומורים אלופים', 'חזון, רוח, אמונה במדינה ותקציבים מיוחדים', 'אבני דרך, דמויות מופת, הנהלה ואתר'], correct: 0 },
 { type: 'mc', q: 'באתר החמ״ד נאמר כי מוסדות החמ״ד מוגדרים ״בית חינוך כמשפחה״ — מה בעצם זה אומר?',
 options: ['שמאוד חשובה לנו ההצלחה הלימודית המלאה', 'שמאוד חשובה לנו ההרגשה הביתית הנעימה של התלמידים', 'שמאוד חשובה לנו האמונה במדינה, בצבא ובממלכתיות', 'שכל הדברים מאוד חשובים לנו'], correct: 1 }
+]
+}
 ];
+
 /* ================= מצב ושמירה ================= */
 const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
-const blank = () => ({ cpDone: {}, cpIndex: {}, maxWatched: 0, lastPos: 0, videoDone: false, summary: [], open1: '', open2: '', openSent: false, finished: false });
+const blank = () => ({ cur: 0, qIndex: {}, clipDone: {}, maxWatched: {}, lastPos: 0, open1: '', open2: '', openSent: false, finished: false });
 let state = Object.assign(blank(), JSON.parse(localStorage.getItem(STORE_KEY) || '{}'));
 const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+
 const $ = (s) => document.querySelector(s);
 function toast(msg) {
 const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -491,8 +541,9 @@ clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('sh
 }
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
 /* ================= רכיבי שאלות ================= */
-function renderMC(q, host, onSolved, solvedAlready) {
+function renderMC(q, host, onSolved) {
 host.innerHTML = '';
 const p = document.createElement('p'); p.className = 'q-text'; p.textContent = q.q; host.appendChild(p);
 const box = document.createElement('div'); box.className = 'options'; host.appendChild(box);
@@ -514,16 +565,18 @@ fb.className = 'feedback bad'; fb.textContent = '✗ לא מדויק — נסו 
 box.appendChild(b); return b;
 });
 host.appendChild(fb);
-if (solvedAlready) { btns[q.correct].classList.add('correct'); btns.forEach(x => x.disabled = true); fb.className = 'feedback ok'; fb.textContent = '✓ נענתה נכון'; }
 }
+
 function renderTable(q, host, onSolved) {
 host.innerHTML = '';
 const p = document.createElement('p'); p.className = 'q-text'; p.textContent = q.q; host.appendChild(p);
 const pieces = shuffle(q.rows.flatMap((r, ri) => r.cells.map((text, ci) => ({ text, ri, ci }))));
 let idx = 0;
+
 const tray = document.createElement('div'); tray.className = 'brick-tray'; host.appendChild(tray);
 const grid = document.createElement('div'); grid.className = 'dtable'; host.appendChild(grid);
 const fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite'); host.appendChild(fb);
+
 grid.innerHTML = `<div class="th corner"></div>` + q.cols.map(c => `<div class="th">${c}</div>`).join('');
 const cells = [];
 q.rows.forEach((r, ri) => {
@@ -536,6 +589,7 @@ d.addEventListener('click', () => { if (!d.classList.contains('filled')) place(d
 grid.appendChild(d); cells.push(d);
 });
 });
+
 let brick;
 function showBrick() {
 tray.innerHTML = '';
@@ -568,17 +622,14 @@ let ox = 0, oy = 0, dragging = false, hoverCell = null;
 el.addEventListener('pointerdown', (e) => {
 e.preventDefault();
 const r = el.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top;
-try { el.setPointerCapture(e.pointerId); } catch (err) {}
-dragging = true;
-tray.style.minHeight = tray.offsetHeight + 'px';
+el.setPointerCapture(e.pointerId); dragging = true;
 el.style.width = r.width + 'px';
 el.classList.add('dragging'); move(e);
 });
 el.addEventListener('pointermove', (e) => { if (dragging) move(e); });
-const end = (e) => {
+const end = () => {
 if (!dragging) return; dragging = false;
 el.classList.remove('dragging'); el.style.left = el.style.top = el.style.width = '';
-tray.style.minHeight = '';
 if (hoverCell) hoverCell.classList.remove('hover');
 const target = hoverCell; hoverCell = null;
 if (target && !target.classList.contains('filled')) place(target);
@@ -593,28 +644,40 @@ if (c !== hoverCell) { if (hoverCell) hoverCell.classList.remove('hover'); hover
 }
 showBrick();
 }
-const renderQuestion = (q, host, onSolved, solved) => q.type === 'table' ? renderTable(q, host, onSolved) : renderMC(q, host, onSolved, solved);
-/* ================= נגן יוטיוב ועצירות ================= */
+
+const renderQuestion = (q, host, onSolved) => q.type === 'table' ? renderTable(q, host, onSolved) : renderMC(q, host, onSolved);
+
+/* ================= נגן יוטיוב וקטעי הסרטון ================= */
 const stage = $('#stage');
-let player, ready = false, quizOpen = false, duration = 0, activeCp = null;
+let player, ready = false, quizOpen = false, duration = 0;
+
+const clipEnd = (i) => CLIPS[i].end != null ? CLIPS[i].end : (duration || 2182);
+const clipLen = (i) => clipEnd(i) - CLIPS[i].start;
+const isUnlocked = (i) => REVIEW_MODE || i === 0 || !!state.clipDone[i - 1];
+const allClipsDone = () => CLIPS.every((_, i) => state.clipDone[i]);
+
 function loadYT() {
 const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 }
 window.onYouTubeIframeAPIReady = function () {
-const vars = { rel: 0, modestbranding: 1, fs: 0, playsinline: 1, hl: 'he', start: Math.floor(state.lastPos || 0) };
+const c = CLIPS[state.cur];
+const startAt = (state.lastPos >= c.start && state.lastPos < clipEnd(state.cur)) ? state.lastPos : c.start;
+const vars = { rel: 0, modestbranding: 1, fs: 0, playsinline: 1, hl: 'he', start: Math.floor(startAt) };
+if (c.end != null) vars.end = c.end;
 if (/^https?:/.test(location.protocol)) { vars.origin = location.origin; vars.widget_referrer = location.href; }
 player = new YT.Player('player', {
 videoId: VIDEO_ID, playerVars: vars,
 events: {
-onReady: () => { ready = true; duration = player.getDuration() || 2100; buildTimeline(); setInterval(tick, 250); },
+onReady: () => { ready = true; duration = player.getDuration() || 2182; renderClips(); updateTimeline(startAt); setInterval(tick, 250); },
 onError: (e) => showVideoError(e.data),
 onStateChange: (e) => {
 if (e.data === YT.PlayerState.PLAYING && quizOpen) player.pauseVideo();
-if (e.data === YT.PlayerState.ENDED) onVideoEnded();
+if (e.data === YT.PlayerState.ENDED && !state.clipDone[state.cur] && !quizOpen) openClipQuiz(state.cur);
 }
 }
 });
 };
+
 function showVideoError(code) {
 const local = location.protocol === 'file:';
 stage.querySelectorAll('.video-error').forEach(e => e.remove());
@@ -628,119 +691,127 @@ const a = document.createElement('a'); a.className = 'btn btn-primary btn-small'
 a.href = 'https://www.youtube.com/watch?v=' + VIDEO_ID; a.textContent = 'פתיחת הסרטון ביוטיוב';
 box.appendChild(a); stage.appendChild(box);
 }
-function nextCheckpoint() { return CHECKPOINTS.find(c => !state.cpDone[c.id]); }
+
+function loadClip(i, autoplay) {
+const c = CLIPS[i];
+const resume = state.clipDone[i] ? c.start : (state.maxWatched[i] || c.start);
+const opts = { videoId: VIDEO_ID, startSeconds: resume };
+if (c.end != null) opts.endSeconds = c.end;
+state.cur = i; state.lastPos = resume; save();
+if (autoplay) player.loadVideoById(opts); else player.cueVideoById(opts);
+renderClips(); updateTimeline(resume); refresh();
+}
+
 let lastSave = 0;
 function tick() {
-if (!ready || !player.getCurrentTime) return;
-if (!duration) duration = player.getDuration();
+if (!ready || !player.getCurrentTime || quizOpen) return;
+const i = state.cur, c = CLIPS[i], end = clipEnd(i);
 const t = player.getCurrentTime();
-const cp = nextCheckpoint();
-// לא ניתן לדלג קדימה מעבר למה שכבר נצפה
-if (!REVIEW_MODE && !state.videoDone && t > state.maxWatched + 3) {
-player.seekTo(state.maxWatched, true);
+const playing = player.getPlayerState() === YT.PlayerState.PLAYING;
+const mw = state.maxWatched[i] || c.start;
+
+// שומרים על הצפייה בתוך גבולות הקטע
+if (t < c.start - 1) { player.seekTo(c.start, true); return; }
+if (!REVIEW_MODE && !state.clipDone[i] && t > mw + 3) {
+player.seekTo(mw, true);
 toast('יש לצפות בסרטון ברצף — לא ניתן לדלג קדימה');
 return;
 }
-// עצירה לשאלות
-if (cp && t >= cp.time - 0.3 && !(REVIEW_MODE && t > cp.time + 1.5)) {
-if (t > cp.time + 1.5) player.seekTo(cp.time, true);
-if (!quizOpen) openCheckpoint(cp);
-return;
+// סוף הקטע: עוצרים ופותחים את השאלות
+if (t >= end - 0.4) {
+if (playing) player.pauseVideo();
+if (!state.clipDone[i]) { state.maxWatched[i] = end; openClipQuiz(i); return; }
 }
-if (t > state.maxWatched && t - state.maxWatched < 3) state.maxWatched = t;
+if (t > mw && t - mw < 3) state.maxWatched[i] = t;
 state.lastPos = t;
 if (Date.now() - lastSave > 2000) { save(); lastSave = Date.now(); }
 updateTimeline(t);
 }
-function openCheckpoint(cp) {
-quizOpen = true; activeCp = cp;
+
+function openClipQuiz(i) {
+quizOpen = true;
 if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
 if (document.fullscreenElement && document.fullscreenElement !== stage) document.exitFullscreen();
 stage.classList.add('quiz-open');
-renderCheckpointQuestion();
-$('#tlStatus').textContent = `עצירה לשאלות (${cp.label})`;
+renderClipQuestion(i);
+$('#tlStatus').textContent = `סוף סרטון ${i + 1} — שאלות`;
 }
-function renderCheckpointQuestion() {
-const cp = activeCp, n = cp.questions.length;
-const i = Math.min(state.cpIndex[cp.id] || 0, n - 1);
-const cpNum = CHECKPOINTS.indexOf(cp) + 1;
+
+function renderClipQuestion(i) {
+const c = CLIPS[i], n = c.questions.length;
+const k = Math.min(state.qIndex[i] || 0, n - 1);
+const last = i === CLIPS.length - 1;
 const panel = $('#quizPanel');
 panel.innerHTML = `
 <div class="quiz-top">
-<span class="quiz-tag">⏸ עצירה ${cpNum} מתוך ${CHECKPOINTS.length} · שאלה ${i + 1} מתוך ${n}</span>
-<span class="dots">${cp.questions.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('')}</span>
+<span class="quiz-tag">✓ סוף סרטון ${i + 1} מתוך ${CLIPS.length} · שאלה ${k + 1} מתוך ${n}</span>
+<span class="dots">${c.questions.map((_, j) => `<i class="${j < k ? 'done' : j === k ? 'now' : ''}"></i>`).join('')}</span>
 </div>
 <div id="qHost"></div>
 <div class="quiz-foot">
-<button type="button" class="btn btn-ghost btn-small" id="rewindBtn">↺ חזרה לקטע הקודם בסרטון</button>
+<button type="button" class="btn btn-ghost btn-small" id="rewindBtn">↺ צפייה חוזרת בדקה האחרונה</button>
 <button type="button" class="btn btn-primary" id="nextQ" hidden></button>
 </div>`;
 panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
 $('#quizOverlay').scrollTop = 0;
 const next = $('#nextQ');
-renderQuestion(cp.questions[i], $('#qHost'), () => {
-state.cpIndex[cp.id] = i + 1; save();
+renderQuestion(c.questions[k], $('#qHost'), () => {
+state.qIndex[i] = k + 1; save();
 next.hidden = false;
-next.textContent = i + 1 < n ? 'לשאלה הבאה ←' : 'המשך צפייה ▶';
+next.textContent = k + 1 < n ? 'לשאלה הבאה ←' : (last ? 'סיום הסרטונים ✓' : 'לסרטון הבא ▶');
 next.focus({ preventScroll: true });
 });
-next.addEventListener('click', () => { if (i + 1 < n) renderCheckpointQuestion(); else closeCheckpoint(); });
+next.addEventListener('click', () => { if (k + 1 < n) renderClipQuestion(i); else finishClip(i); });
 $('#rewindBtn').addEventListener('click', () => {
 quizOpen = false; stage.classList.remove('quiz-open');
-player.seekTo(Math.max(0, cp.time - 60), true); player.playVideo();
-toast('חוזרים דקה אחורה — השאלה תופיע שוב בהגעה לנקודה');
+player.seekTo(Math.max(c.start, clipEnd(i) - 60), true); player.playVideo();
+toast('חוזרים דקה אחורה — השאלות יופיעו שוב בסוף הסרטון');
 });
 }
-function closeCheckpoint() {
-state.cpDone[activeCp.id] = true; save();
+
+function finishClip(i) {
+state.clipDone[i] = true; save();
 quizOpen = false; stage.classList.remove('quiz-open');
-toast(`כל הכבוד! עברתם את עצירה ${CHECKPOINTS.indexOf(activeCp) + 1}`);
-activeCp = null; player.playVideo();
-$('#tlStatus').textContent = 'הסרטון ייעצר בנקודות המסומנות לשאלות';
-refresh();
-}
-function onVideoEnded() {
-if (nextCheckpoint()) return;
-if (!state.videoDone) {
-state.videoDone = true; state.maxWatched = duration; save();
-toast('סיימתם את הסרטון — שאלות הסיום נפתחו');
-refresh();
-setTimeout(() => $('#s-summary').scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
+if (i + 1 < CLIPS.length) {
+toast(`כל הכבוד! עוברים לסרטון ${i + 2}`);
+loadClip(i + 1, true);
+} else {
+toast('סיימתם את כל הסרטונים — השאלות הפתוחות נפתחו');
+renderClips(); refresh();
+setTimeout(() => $('#s-open').scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
 }
 }
-function buildTimeline() {
-const bar = $('#tlBar');
-bar.querySelectorAll('.tl-mark,.tl-label').forEach(e => e.remove());
-CHECKPOINTS.forEach((c, k) => {
-const pct = (c.time / duration) * 100;
-const m = document.createElement('div'); m.className = 'tl-mark' + (state.cpDone[c.id] ? ' done' : '');
-m.style.left = pct + '%'; m.textContent = state.cpDone[c.id] ? '✓' : '?';
-const l = document.createElement('div'); l.className = 'tl-label'; l.style.left = pct + '%'; l.innerHTML = `<span class="tl-word">עצירה ${k + 1} · </span>${c.label}`;
-bar.appendChild(m); bar.appendChild(l);
+
+function renderClips() {
+const box = $('#clips'); box.innerHTML = '';
+CLIPS.forEach((c, i) => {
+const done = !!state.clipDone[i], open = isUnlocked(i), cur = i === state.cur;
+const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+b.className = 'clip-chip' + (done ? ' done' : '') + (cur ? ' current' : '') + (!open ? ' locked' : '');
+b.setAttribute('aria-selected', cur ? 'true' : 'false');
+b.innerHTML = `<span class="n">${done ? '✓' : open ? i + 1 : '🔒'}</span><span class="txt"><b>סרטון ${i + 1} <small>· ${fmt(clipLen(i))}</small></b><span>${c.title}</span></span>`;
+b.addEventListener('click', () => {
+if (!open) return toast('הסרטון ייפתח אחרי שתענו על השאלות שבסוף הסרטון הקודם');
+if (!ready || quizOpen || cur) return;
+loadClip(i, false);
 });
-updateTimeline(state.lastPos || 0);
+box.appendChild(b);
+});
 }
+
 function updateTimeline(t) {
-if (!duration) return;
-$('#tlFill').style.width = Math.min(100, (state.maxWatched / duration) * 100) + '%';
-$('#tlTime').textContent = `${fmt(t)} / ${fmt(duration)}`;
+const i = state.cur, c = CLIPS[i], len = clipLen(i);
+const seen = state.clipDone[i] ? len : Math.max(0, (state.maxWatched[i] || c.start) - c.start);
+$('#tlFill').style.transform = `scaleX(${Math.min(1, seen / len)})`;
+$('#tlTime').textContent = `${fmt(t - c.start)} / ${fmt(len)}`;
+if (!quizOpen) $('#tlStatus').textContent = `סרטון ${i + 1} מתוך ${CLIPS.length} · ${c.title}${state.clipDone[i] ? ' · נצפה ✓' : ''}`;
 }
+
 $('#fsBtn').addEventListener('click', () => {
 if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen && stage.requestFullscreen();
 });
-/* ================= שאלות סיום, פתוחות, סיום ================= */
-function buildSummary() {
-const host = $('#summaryHost'); host.innerHTML = '';
-SUMMARY.forEach((q, i) => {
-const b = document.createElement('div'); b.className = 'q-block' + (state.summary[i] ? ' solved' : '');
-b.innerHTML = `<div class="q-num">שאלה ${i + 1} מתוך ${SUMMARY.length}</div><div></div>`;
-host.appendChild(b);
-renderQuestion(q, b.lastChild, () => {
-state.summary[i] = true; save(); b.classList.add('solved');
-if (SUMMARY.every((_, k) => state.summary[k])) { toast('מעולה! השאלות הפתוחות נפתחו'); refresh(); }
-}, state.summary[i]);
-});
-}
+
+/* ================= שאלות פתוחות, שליחה לגיליון וסיום ================= */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxs2quYTFX59LiuTi4MG7RWOHbvaTz9X80_MBR1w1oJOf4leqb1rL-Dx-0kJzeQY9R-/exec';
 const UNIT_LABEL = 'יחידה 1';
 const NAME_KEY = 'hemed-teacher-name';
@@ -751,21 +822,21 @@ function showHello() { const h = document.querySelector('.hello'); if (h && name
 showHello();
 nameEl.addEventListener('input', () => { localStorage.setItem(NAME_KEY, nameEl.value); showHello(); checkOpen(); });
 async function sendAnswers() {
-  if (sending || state.openSent) return;
-  const answers = [...document.querySelectorAll('#s-open textarea')].map(t => {
-    const l = document.querySelector('label[for="' + t.id + '"]');
-    return { q: l ? l.textContent.trim() : t.id, a: t.value.trim() };
-  });
-  sending = true; sendBtn.textContent = 'שולח...'; checkOpen();
-  try {
-    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ unit: UNIT_LABEL, name: nameEl.value.trim(), answers }) });
-    state.openSent = true; save(); toast('התשובות נשלחו בהצלחה'); nameEl.readOnly = true;
-  } catch (err) {
-    toast('השליחה נכשלה — בדקו את החיבור לאינטרנט ונסו שוב');
-  } finally {
-    sending = false; sendBtn.textContent = 'שליחת התשובות'; refresh();
-  }
+if (sending || state.openSent) return;
+const answers = [...document.querySelectorAll('#s-open textarea')].map(t => {
+const l = document.querySelector('label[for="' + t.id + '"]');
+return { q: l ? l.textContent.trim() : t.id, a: t.value.trim() };
+});
+sending = true; sendBtn.textContent = 'שולח...'; checkOpen();
+try {
+await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ unit: UNIT_LABEL, name: nameEl.value.trim(), answers }) });
+state.openSent = true; save(); toast('התשובות נשלחו בהצלחה'); nameEl.readOnly = true;
+} catch (err) {
+toast('השליחה נכשלה — בדקו את החיבור לאינטרנט ונסו שוב');
+} finally {
+sending = false; sendBtn.textContent = 'שליחת התשובות'; refresh();
+}
 }
 if (state.openSent) nameEl.readOnly = true;
 const o1 = $('#open1'), o2 = $('#open2'), sendBtn = $('#sendOpen');
@@ -774,22 +845,21 @@ function checkOpen() { sendBtn.disabled = state.openSent || sending || nameEl.va
 [o1, o2].forEach(t => t.addEventListener('input', () => { state.open1 = o1.value; state.open2 = o2.value; save(); checkOpen(); }));
 sendBtn.addEventListener('click', sendAnswers);
 $('#finishBtn').addEventListener('click', () => { state.finished = true; save(); refresh(); toast('היחידה הושלמה!'); });
+
 function refresh() {
-const summaryDone = SUMMARY.every((_, k) => state.summary[k]);
-$('#s-summary').classList.toggle('locked', !state.videoDone);
-$('#s-open').classList.toggle('locked', !summaryDone);
+$('#s-open').classList.toggle('locked', !allClipsDone());
 $('#s-finish').classList.toggle('locked', !state.openSent);
 if (REVIEW_MODE) document.querySelectorAll('.card.locked').forEach(c => c.classList.remove('locked'));
 $('#s-finish').classList.toggle('finished', state.finished);
 $('#openSent').hidden = !state.openSent; $('#draftNote').hidden = state.openSent;
 o1.readOnly = o2.readOnly = state.openSent; checkOpen();
+
 if (state.openSent && !$('#anthemBox iframe')) {
 $('#anthemBox').innerHTML = `<iframe src="https://www.youtube.com/embed/${ANTHEM_ID}?rel=0" title="המנון החמ״ד" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
-const doneCps = CHECKPOINTS.filter(c => state.cpDone[c.id]).length;
-$('#cpSub').textContent = `עצירות שהושלמו: ${doneCps} מתוך ${CHECKPOINTS.length}`;
-const flags = { video: state.videoDone, summary: summaryDone, open: state.openSent, finish: state.finished };
-const order = ['video', 'summary', 'open', 'finish'];
+
+const flags = { clip0: !!state.clipDone[0], clip1: !!state.clipDone[1], clip2: !!state.clipDone[2], open: state.openSent, finish: state.finished };
+const order = Object.keys(flags);
 const cur = order.find(k => !flags[k]);
 document.querySelectorAll('#steps li').forEach(li => {
 const k = li.dataset.step;
@@ -797,23 +867,25 @@ li.className = flags[k] ? 'done' : k === cur ? 'current' : 'locked';
 li.querySelector('.st').textContent = flags[k] ? '✓' : order.indexOf(k) + 1;
 });
 const n = order.filter(k => flags[k]).length;
-$('#progFill').style.width = (n / order.length) * 100 + '%';
+$('#progFill').style.transform = `scaleX(${n / order.length})`;
 $('#progText').textContent = `${n} מתוך ${order.length} שלבים הושלמו`;
-if (duration) buildTimeline();
 }
+
 /* ================= כלי הדגמה ================= */
-document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+$('#jumpEnd').addEventListener('click', () => {
 if (!ready) return toast('הנגן עדיין נטען...');
-const k = b.dataset.jump;
-const target = k === 'end' ? duration - 8 : CHECKPOINTS.find(c => c.id === k).time - 6;
-state.maxWatched = Math.max(state.maxWatched, target);
+if (quizOpen) return toast('ענו קודם על השאלות שעל המסך');
+const target = clipEnd(state.cur) - 6;
+state.maxWatched[state.cur] = Math.max(state.maxWatched[state.cur] || 0, target);
 player.seekTo(target, true); player.playVideo();
 $('#s-video').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}));
+});
 $('#resetBtn').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); location.reload(); });
-buildSummary();
+
+renderClips();
 refresh();
 if (location.protocol === 'file:') showVideoError(153); else loadYT();
 </script>
+
 </body>
 </html>
