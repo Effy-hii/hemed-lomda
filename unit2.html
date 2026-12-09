@@ -169,7 +169,7 @@ animation: rise .3s ease;
 /* timeline */
 .timeline { margin-top: 16px; direction: ltr; }
 .tl-bar { position: relative; height: 10px; background: var(--accent-soft); border-radius: 999px; }
-.tl-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--primary-2)); border-radius: 999px; transition: width .3s; }
+.tl-fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), var(--primary-2)); border-radius: 999px; transform: scaleX(0); transform-origin: left center; transition: transform .3s; }
 .tl-mark {
 position: absolute; top: 50%; transform: translate(-50%, -50%);
 width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2.5px solid var(--gold);
@@ -376,26 +376,40 @@ body { font-size: 16px; }
     <div class="unit-badge">יחידה 02</div>
     <h1>דמויות המופת של החמ״ד</h1>
     <p>במפגש זה נערוך היכרות עם דמויות המופת של החמ״ד, ועם השפעתן הברוכה על דרכו של החמ״ד מאז הקמתו ועד היום.</p>
-    <div class="hero-meta"><span>▶ 4 סרטונים</span><span>⏱ כ־50 דקות צפייה</span><span>✎ 16 שאלות בדרך</span><span>▦ טבלת דמויות</span><span>✍ שאלות לסיכום</span></div>
+    <div class="hero-meta"><span>▶ 6 סרטונים</span><span>⏱ כ־50 דקות צפייה</span><span>✎ 16 שאלות בדרך</span><span>▦ טבלת דמויות</span><span>✍ שאלות לסיכום</span></div>
   </div>
 </section>
 
 <main class="container unit-layout">
   <div class="main-col">
 
-    <!-- 1. הרב קוק -->
-    <section class="card" id="s-v1">
-      <h2><span class="ico">▶</span>הרב קוק ותלמידיו</h2>
+    <!-- 1. הרב קוק – שלושה סרטונים קצרים -->
+    <section class="card" id="s-v1a">
+      <h2><span class="ico">▶</span>הרב קוק ותלמידיו · סרטון 1</h2>
       <div class="note">
-        מתחילים בסרטון המרכזי של המפגש. <b>יש לצפות בו ברצף</b> — בשתי נקודות הוא ייעצר ותופענה שאלות.
-        כדי להמשיך יש לענות נכון. צפייה נעימה!
+        מתחילים בסרטון המרכזי של המפגש, מחולק לשלושה סרטונים קצרים. <b>צפו בכל סרטון עד סופו</b> —
+        בסוף הסרטון תופענה שאלות, וכדי להמשיך יש לענות נכון. צפייה נעימה!
       </div>
-      <div class="station" data-station="v1"></div>
+      <div class="station" data-station="v1a"></div>
+    </section>
+
+    <section class="card locked" id="s-v1b">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר השאלות שבסוף סרטון 1</div>
+      <h2><span class="ico">▶</span>הרב קוק ותלמידיו · סרטון 2</h2>
+      <p class="lead">ממשיכים מהנקודה שבה עצרנו. בסוף הסרטון תופענה שאלות.</p>
+      <div class="station" data-station="v1b"></div>
+    </section>
+
+    <section class="card locked" id="s-v1c">
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח לאחר השאלות שבסוף סרטון 2</div>
+      <h2><span class="ico">▶</span>הרב קוק ותלמידיו · סרטון 3</h2>
+      <p class="lead">החלק האחרון. בסיומו תיפתח טבלת הדמויות.</p>
+      <div class="station" data-station="v1c"></div>
     </section>
 
     <!-- 2. טבלת הדמויות -->
     <section class="card locked" id="s-table">
-      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח בסיום הסרטון על הרב קוק</div>
+      <div class="lock-veil"><div class="lock-ico">🔒</div>ייפתח בסיום הסרטונים על הרב קוק</div>
       <h2><span class="ico">▦</span>דמויות החמ״ד שהיו קשורות לרב קוק</h2>
       <p class="lead">בכל פעם תופיע ״לבנה״ אחת. גררו אותה לתא המתאים בטבלה, או לחצו על התא.</p>
       <div id="tableHost"></div>
@@ -470,16 +484,18 @@ body { font-size: 16px; }
     <div class="card">
       <h3>ביחידה זו</h3>
       <ul class="steps" id="steps">
-        <li data-step="v1"><a href="#s-v1"><span class="st">1</span><span>הרב קוק ותלמידיו<span class="sub" id="cpSub">2 עצירות לשאלות</span></span></a></li>
-        <li data-step="table"><a href="#s-table"><span class="st">2</span>טבלת הדמויות</a></li>
-        <li data-step="neria"><a href="#s-neria"><span class="st">3</span>הרב נריה</a></li>
-        <li data-step="dr1"><a href="#s-dr1"><span class="st">4</span>הרב דרוקמן — סיפור חיים</a></li>
-        <li data-step="dr2"><a href="#s-dr2"><span class="st">5</span>הרב דרוקמן — בקולו</a></li>
-        <li data-step="open"><a href="#s-open"><span class="st">6</span>שאלות לסיכום</a></li>
-        <li data-step="finish"><a href="#s-finish"><span class="st">7</span>סיום</a></li>
+        <li data-step="v1a"><a href="#s-v1a"><span class="st">1</span>הרב קוק ותלמידיו · 1</a></li>
+        <li data-step="v1b"><a href="#s-v1b"><span class="st">2</span>הרב קוק ותלמידיו · 2</a></li>
+        <li data-step="v1c"><a href="#s-v1c"><span class="st">3</span>הרב קוק ותלמידיו · 3</a></li>
+        <li data-step="table"><a href="#s-table"><span class="st">4</span>טבלת הדמויות</a></li>
+        <li data-step="neria"><a href="#s-neria"><span class="st">5</span>הרב נריה</a></li>
+        <li data-step="dr1"><a href="#s-dr1"><span class="st">6</span>הרב דרוקמן — סיפור חיים</a></li>
+        <li data-step="dr2"><a href="#s-dr2"><span class="st">7</span>הרב דרוקמן — בקולו</a></li>
+        <li data-step="open"><a href="#s-open"><span class="st">8</span>שאלות לסיכום</a></li>
+        <li data-step="finish"><a href="#s-finish"><span class="st">9</span>סיום</a></li>
       </ul>
       <div class="progress"><div id="progFill"></div></div>
-      <div class="progress-text" id="progText">0 מתוך 7 שלבים הושלמו</div>
+      <div class="progress-text" id="progText">0 מתוך 9 שלבים הושלמו</div>
     </div>
   </aside>
 </main>
@@ -488,9 +504,9 @@ body { font-size: 16px; }
   <summary><span>🛠 כלי הדגמה</span><span>▾</span></summary>
   <div class="demo-body">
     <p>מופיע רק בהדמיה, כדי לבדוק בלי לצפות בכל הסרטונים.</p>
-    <button type="button" data-jump="v1:cp1">הרב קוק: לפני עצירה 1 (11:16)</button>
-    <button type="button" data-jump="v1:cp2">הרב קוק: לפני עצירה 2 (22:39)</button>
-    <button type="button" data-jump="v1:end">הרב קוק: לסוף הסרטון</button>
+    <button type="button" data-jump="v1a:end">הרב קוק 1: לסוף הסרטון</button>
+    <button type="button" data-jump="v1b:end">הרב קוק 2: לסוף הסרטון</button>
+    <button type="button" data-jump="v1c:end">הרב קוק 3: לסוף הסרטון</button>
     <button type="button" data-jump="neria:end">הרב נריה: לסוף הסרטון</button>
     <button type="button" data-jump="dr1:end">דרוקמן (סרט): לסוף הסרטון</button>
     <button type="button" data-jump="dr2:end">דרוקמן (בקולו): לסוף הסרטון</button>
@@ -501,14 +517,14 @@ body { font-size: 16px; }
 
 <script>
 /* ================= תוכן היחידה ================= */
-const STORE_KEY = 'hemed-unit2-v1';
+const STORE_KEY = 'hemed-unit2-v2';
 // מצב סקירה: true = כל השלבים פתוחים וניתן לדלג בסרטון. להחזרת הנעילה — לשנות ל־false.
 const REVIEW_MODE = true;
 if (!REVIEW_MODE) { const r = document.getElementById('reviewRibbon'); if (r) r.remove(); }
 
 const STATIONS = [
-  { id: 'v1', video: 'C1jjVpUoe9Q', checkpoints: [
-    { id: 'cp1', time: 676, label: '11:16', questions: [
+  { id: 'v1a', video: 'C1jjVpUoe9Q', start: 0, end: 676, checkpoints: [
+    { id: 'cp1', time: 676, atEnd: true, questions: [
       { type: 'tf', q: 'לפניכם אחת־עשרה עובדות מחיי הרב קוק. סמנו ליד כל אחת: נכון או לא נכון.',
         items: [
           ['נולד בארץ ישראל', false],
@@ -523,12 +539,15 @@ const STATIONS = [
           ['חיבר את הבגרות הראשונה במחשבת ישראל', false],
           ['היה ידוע באהבת ישראל גדולה לכל יהודי ויהודי', true]
         ] }
-    ] },
-    { id: 'cp2', time: 1359, label: '22:39', questions: [
+    ] }
+  ] },
+  { id: 'v1b', video: 'C1jjVpUoe9Q', start: 676, end: 1359, checkpoints: [
+    { id: 'cp2', time: 1359, atEnd: true, questions: [
       { type: 'mc', q: 'מי הם שני תלמידי הרב צבי יהודה שבלטו מאוד בפעילות בחינוך הממלכתי־דתי?',
         options: ['הרב הנזיר והרב חרל״פ', 'הרב דרוקמן וחנן פורת', 'הרב גורן ואברהם דובדבני', 'הרב נריה והרב דרוקמן'], correct: 3 }
     ] }
   ] },
+  { id: 'v1c', video: 'C1jjVpUoe9Q', start: 1359, checkpoints: [] },
   { id: 'neria', video: 'r9ub3kU67_I', checkpoints: [] },
   { id: 'dr1', video: 'W3H4da10c_g', checkpoints: [] },
   { id: 'dr2', video: 'FethqM0nAEY', checkpoints: [] }
@@ -763,7 +782,7 @@ function buildStations() {
       </div>
       <div class="timeline" aria-hidden="true">
         <div class="tl-bar"><div class="tl-fill"></div></div>
-        <div class="tl-info"><span class="tl-status">${cfg.checkpoints.length ? 'הסרטון ייעצר בנקודות המסומנות לשאלות' : 'יש לצפות בסרטון עד סופו'}</span><span class="tl-time">00:00</span></div>
+        <div class="tl-info"><span class="tl-status">${cfg.checkpoints.some(c => c.atEnd) ? 'בסוף הסרטון תופענה שאלות' : cfg.checkpoints.length ? 'הסרטון ייעצר בנקודות המסומנות לשאלות' : 'יש לצפות בסרטון עד סופו'}</span><span class="tl-time">00:00</span></div>
       </div>`;
     const stage = $('.stage', host);
     const ytHost = $('.yt', host); ytHost.id = 'player-' + cfg.id;
@@ -780,12 +799,14 @@ function loadYT() {
 window.onYouTubeIframeAPIReady = function () {
   Object.values(RT).forEach(rt => {
     const st = state.st[rt.cfg.id];
-    const vars = { rel: 0, modestbranding: 1, fs: 0, playsinline: 1, hl: 'he', start: Math.floor(st.lastPos || 0) };
+    const c0 = rt.cfg.start || 0;
+    const vars = { rel: 0, modestbranding: 1, fs: 0, playsinline: 1, hl: 'he', start: Math.floor(Math.max(c0, st.lastPos || 0)) };
+    if (rt.cfg.end != null) vars.end = rt.cfg.end;
     if (/^https?:/.test(location.protocol)) { vars.origin = location.origin; vars.widget_referrer = location.href; }
     rt.player = new YT.Player('player-' + rt.cfg.id, {
       videoId: rt.cfg.video, playerVars: vars,
       events: {
-        onReady: () => { rt.ready = true; rt.duration = rt.player.getDuration() || 0; buildTimeline(rt); setInterval(() => tick(rt), 250); },
+        onReady: () => { rt.ready = true; setBounds(rt); buildTimeline(rt); setInterval(() => tick(rt), 250); },
         onError: (e) => showVideoError(rt, e.data),
         onStateChange: (e) => {
           if (e.data === YT.PlayerState.PLAYING) {
@@ -814,16 +835,26 @@ function showVideoError(rt, code) {
   box.appendChild(a); rt.stage.appendChild(box);
 }
 
+// גבולות הקטע: start/end בשניות בתוך הסרטון המלא; duration = אורך הקטע
+function setBounds(rt) {
+  const full = rt.player.getDuration() || 0;
+  rt.start = rt.cfg.start || 0;
+  rt.end = rt.cfg.end != null ? rt.cfg.end : full;
+  rt.duration = full ? rt.end - rt.start : 0;
+}
 const nextCheckpoint = (rt) => rt.cfg.checkpoints.find(c => !state.st[rt.cfg.id].cpDone[c.id]);
 
 function tick(rt) {
   if (!rt.ready || !rt.player.getCurrentTime) return;
-  if (!rt.duration) rt.duration = rt.player.getDuration();
+  if (!rt.duration) setBounds(rt);
   const st = state.st[rt.cfg.id];
   const t = rt.player.getCurrentTime();
   const cp = nextCheckpoint(rt);
-  if (!REVIEW_MODE && !st.done && t > st.maxWatched + 3) {
-    rt.player.seekTo(st.maxWatched, true);
+  const mw = Math.max(st.maxWatched, rt.start);
+  if (rt.quizOpen) return;
+  if (t < rt.start - 1) { rt.player.seekTo(rt.start, true); return; }
+  if (!REVIEW_MODE && !st.done && t > mw + 3) {
+    rt.player.seekTo(mw, true);
     toast('יש לצפות בסרטון ברצף — לא ניתן לדלג קדימה');
     return;
   }
@@ -832,7 +863,12 @@ function tick(rt) {
     if (!rt.quizOpen) openCheckpoint(rt, cp);
     return;
   }
-  if (t > st.maxWatched && t - st.maxWatched < 3) st.maxWatched = t;
+  if (rt.duration && t >= rt.end - 0.4 && !cp) {
+    if (rt.player.getPlayerState() === YT.PlayerState.PLAYING) rt.player.pauseVideo();
+    if (!st.done) onVideoEnded(rt);
+    return;
+  }
+  if (t > mw && t - mw < 3) st.maxWatched = t;
   st.lastPos = t;
   if (Date.now() - rt.lastSave > 2000) { save(); rt.lastSave = Date.now(); }
   updateTimeline(rt, t);
@@ -844,7 +880,7 @@ function openCheckpoint(rt, cp) {
   if (document.fullscreenElement && document.fullscreenElement !== rt.stage) document.exitFullscreen();
   rt.stage.classList.add('quiz-open');
   renderCheckpointQuestion(rt);
-  $('.tl-status', rt.host).textContent = `עצירה לשאלות (${cp.label})`;
+  $('.tl-status', rt.host).textContent = cp.atEnd ? 'סוף הסרטון — שאלות' : `עצירה לשאלות (${cp.label})`;
 }
 
 function renderCheckpointQuestion(rt) {
@@ -854,7 +890,7 @@ function renderCheckpointQuestion(rt) {
   const panel = $('.quiz-panel', rt.host);
   panel.innerHTML = `
     <div class="quiz-top">
-      <span class="quiz-tag">⏸ עצירה ${cpNum} מתוך ${rt.cfg.checkpoints.length}${n > 1 ? ` · שאלה ${i + 1} מתוך ${n}` : ''}</span>
+      <span class="quiz-tag">${cp.atEnd ? '✓ סוף הסרטון' : `⏸ עצירה ${cpNum} מתוך ${rt.cfg.checkpoints.length}`}${n > 1 ? ` · שאלה ${i + 1} מתוך ${n}` : ''}</span>
       <span class="dots">${cp.questions.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('')}</span>
     </div>
     <div class="q-host"></div>
@@ -868,13 +904,13 @@ function renderCheckpointQuestion(rt) {
   renderQuestion(cp.questions[i], $('.q-host', panel), () => {
     st.cpIndex[cp.id] = i + 1; save();
     next.hidden = false;
-    next.textContent = i + 1 < n ? 'לשאלה הבאה ←' : 'המשך צפייה ▶';
+    next.textContent = i + 1 < n ? 'לשאלה הבאה ←' : (cp.atEnd ? 'סיום הסרטון ✓' : 'המשך צפייה ▶');
     next.focus({ preventScroll: true });
   });
   next.addEventListener('click', () => { if (i + 1 < n) renderCheckpointQuestion(rt); else closeCheckpoint(rt); });
   $('.rewind', panel).addEventListener('click', () => {
     rt.quizOpen = false; rt.stage.classList.remove('quiz-open');
-    rt.player.seekTo(Math.max(0, cp.time - 60), true); rt.player.playVideo();
+    rt.player.seekTo(Math.max(rt.start, cp.time - 60), true); rt.player.playVideo();
     toast('חוזרים דקה אחורה — השאלה תופיע שוב בהגעה לנקודה');
   });
 }
@@ -883,22 +919,26 @@ function closeCheckpoint(rt) {
   const st = state.st[rt.cfg.id];
   st.cpDone[rt.activeCp.id] = true; save();
   rt.quizOpen = false; rt.stage.classList.remove('quiz-open');
+  const atEnd = rt.activeCp.atEnd;
   toast(`כל הכבוד! עברתם את עצירה ${rt.cfg.checkpoints.indexOf(rt.activeCp) + 1}`);
-  rt.activeCp = null; rt.player.playVideo();
+  rt.activeCp = null;
+  if (atEnd) { refresh(); onVideoEnded(rt); return; }
+  rt.player.playVideo();
   $('.tl-status', rt.host).textContent = 'הסרטון ייעצר בנקודות המסומנות לשאלות';
   refresh();
 }
 
 function onVideoEnded(rt) {
-  if (nextCheckpoint(rt)) return;
+  const pending = nextCheckpoint(rt);
+  if (pending) { if (pending.atEnd && !rt.quizOpen) openCheckpoint(rt, pending); return; }
   const st = state.st[rt.cfg.id];
   if (!st.done) {
-    st.done = true; st.maxWatched = rt.duration; save();
+    st.done = true; st.maxWatched = rt.end; save();
     $('.tl-status', rt.host).textContent = '✓ הצפייה הושלמה';
-    const msg = { v1: 'סיימתם את הסרטון — טבלת הדמויות נפתחה', neria: 'השאלות על הרב נריה נפתחו', dr1: 'השאלה על הסרט נפתחה', dr2: 'השאלה על דברי הרב נפתחה' }[rt.cfg.id];
+    const msg = { v1a: 'כל הכבוד! עוברים לסרטון 2', v1b: 'כל הכבוד! עוברים לסרטון 3', v1c: 'סיימתם את הסרטונים — טבלת הדמויות נפתחה', neria: 'השאלות על הרב נריה נפתחו', dr1: 'השאלה על הסרט נפתחה', dr2: 'השאלה על דברי הרב נפתחה' }[rt.cfg.id];
     toast(msg);
     refresh();
-    const target = rt.cfg.id === 'v1' ? $('#s-table') : document.querySelector(`[data-after="${rt.cfg.id}"]`);
+    const target = { v1a: $('#s-v1b'), v1b: $('#s-v1c'), v1c: $('#s-table') }[rt.cfg.id] || document.querySelector(`[data-after="${rt.cfg.id}"]`);
     setTimeout(() => target && target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
   }
 }
@@ -907,22 +947,23 @@ function buildTimeline(rt) {
   const bar = $('.tl-bar', rt.host), st = state.st[rt.cfg.id];
   if (!rt.duration) return;
   bar.querySelectorAll('.tl-mark,.tl-label').forEach(e => e.remove());
-  rt.cfg.checkpoints.forEach((c, k) => {
-    const pct = (c.time / rt.duration) * 100;
+  rt.cfg.checkpoints.filter(c => !c.atEnd).forEach((c, k) => {
+    const pct = ((c.time - rt.start) / rt.duration) * 100;
     const m = document.createElement('div'); m.className = 'tl-mark' + (st.cpDone[c.id] ? ' done' : '');
     m.style.left = pct + '%'; m.textContent = st.cpDone[c.id] ? '✓' : '?';
     const l = document.createElement('div'); l.className = 'tl-label'; l.style.left = pct + '%'; l.innerHTML = `<span class="tl-word">עצירה ${k + 1} · </span>${c.label}`;
     bar.appendChild(m); bar.appendChild(l);
   });
-  if (!rt.cfg.checkpoints.length) $('.tl-info', rt.host).style.marginTop = '10px';
+  if (!rt.cfg.checkpoints.some(c => !c.atEnd)) $('.tl-info', rt.host).style.marginTop = '10px';
   if (st.done) $('.tl-status', rt.host).textContent = '✓ הצפייה הושלמה';
-  updateTimeline(rt, st.lastPos || 0);
+  updateTimeline(rt, Math.max(rt.start, st.lastPos || 0));
 }
 function updateTimeline(rt, t) {
   if (!rt.duration) return;
   const st = state.st[rt.cfg.id];
-  $('.tl-fill', rt.host).style.width = Math.min(100, (st.maxWatched / rt.duration) * 100) + '%';
-  $('.tl-time', rt.host).textContent = `${fmt(t)} / ${fmt(rt.duration)}`;
+  const seen = st.done ? rt.duration : Math.max(0, st.maxWatched - rt.start);
+  $('.tl-fill', rt.host).style.transform = `scaleX(${Math.min(1, seen / rt.duration)})`;
+  $('.tl-time', rt.host).textContent = `${fmt(Math.max(0, t - rt.start))} / ${fmt(rt.duration)}`;
 }
 
 /* ================= טבלה, שאלות אחרי סרטון, סיכום ================= */
@@ -996,7 +1037,7 @@ const afterDone = (id) => AFTER[id].every((_, k) => state.after[id][k]);
 function refresh() {
   const S = state.st;
   const flags = {
-    v1: S.v1.done,
+    v1a: S.v1a.done, v1b: S.v1b.done, v1c: S.v1c.done,
     table: state.table,
     neria: S.neria.done && afterDone('neria'),
     dr1: S.dr1.done && afterDone('dr1'),
@@ -1004,7 +1045,9 @@ function refresh() {
     open: state.openSent,
     finish: state.finished
   };
-  $('#s-table').classList.toggle('locked', !flags.v1);
+  $('#s-v1b').classList.toggle('locked', !flags.v1a);
+  $('#s-v1c').classList.toggle('locked', !flags.v1b);
+  $('#s-table').classList.toggle('locked', !flags.v1c);
   $('#s-neria').classList.toggle('locked', !flags.table);
   $('#s-dr1').classList.toggle('locked', !flags.neria);
   $('#s-dr2').classList.toggle('locked', !flags.dr1);
@@ -1022,10 +1065,8 @@ if (REVIEW_MODE) document.querySelectorAll('.card.locked').forEach(c => c.classL
   $('#openSent').hidden = !state.openSent; $('#draftNote').hidden = state.openSent;
   opens.forEach(t => t.readOnly = state.openSent); checkOpen();
 
-  const cps = STATIONS[0].checkpoints;
-  $('#cpSub').textContent = `עצירות שהושלמו: ${cps.filter(c => S.v1.cpDone[c.id]).length} מתוך ${cps.length}`;
 
-  const order = ['v1', 'table', 'neria', 'dr1', 'dr2', 'open', 'finish'];
+  const order = ['v1a', 'v1b', 'v1c', 'table', 'neria', 'dr1', 'dr2', 'open', 'finish'];
   const cur = order.find(k => !flags[k]);
   document.querySelectorAll('#steps li').forEach(li => {
     const k = li.dataset.step;
@@ -1043,7 +1084,7 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
   const [sid, k] = b.dataset.jump.split(':');
   const rt = RT[sid];
   if (!rt || !rt.ready) return toast('הנגן עדיין נטען...');
-  const target = k === 'end' ? rt.duration - 6 : rt.cfg.checkpoints.find(c => c.id === k).time - 6;
+  const target = k === 'end' ? rt.end - 6 : rt.cfg.checkpoints.find(c => c.id === k).time - 6;
   state.st[sid].maxWatched = Math.max(state.st[sid].maxWatched, target);
   rt.player.seekTo(target, true); rt.player.playVideo();
   rt.host.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
