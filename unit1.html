@@ -352,6 +352,11 @@ body { font-size: 16px; }
 .name-label { display:block; font-weight:700; margin: 4px 0 8px; }
 .name-input { width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid rgba(20,40,80,.18); border-radius:12px; font:inherit; font-size:16px; margin-bottom:20px; background:#fff; }
 .name-input:focus { outline:none; border-color:#2b6cb0; box-shadow:0 0 0 3px rgba(43,108,176,.15); }
+/* review only: show a clip's questions without watching it */
+.peek-btn { margin-inline-start: auto; flex: none; border: 1.5px solid var(--primary); background: #fff; color: var(--primary); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.peek-btn:hover, .peek-btn[aria-expanded="true"] { background: var(--primary); color: #fff; }
+.peek-panel { margin: 12px 0 16px; }
+.peek-panel .q-block:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -731,6 +736,36 @@ function buildStations() {
   });
 }
 
+// review only: a button on each video that lists its questions with the right answers marked.
+// Read-only: progress and sent answers are not touched. Disappears when REVIEW_MODE is false.
+function buildPeek() {
+  if (!REVIEW_MODE) return;
+  STATIONS.forEach(cfg => {
+    const h2 = $('#s-' + cfg.id + ' h2');
+    const panel = document.createElement('div'); panel.className = 'peek-panel'; panel.id = 'peek-' + cfg.id; panel.hidden = true;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'peek-btn'; btn.textContent = 'הצג שאלות';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', panel.id);
+    const questions = cfg.checkpoints.flatMap(c => c.questions);
+    btn.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      btn.textContent = panel.hidden ? 'הצג שאלות' : 'הסתר שאלות';
+      btn.setAttribute('aria-expanded', String(!panel.hidden));
+      if (panel.hidden || panel.childElementCount) return;
+      questions.forEach((q, i) => {
+        const block = document.createElement('div'); block.className = 'q-block';
+        block.innerHTML = `<div class="q-num">שאלה ${i + 1} מתוך ${questions.length}</div><div></div>`;
+        panel.appendChild(block);
+        const render = q.type === 'table' ? renderTable : q.type === 'tf' ? renderTF : renderMC;
+        render(q, block.lastChild, () => {}, true);
+        const fb = block.querySelector('.feedback');
+        fb.textContent = q.type === 'mc' ? '✓ התשובה הנכונה מסומנת בירוק' : '';
+      });
+    });
+    h2.appendChild(btn);
+    h2.after(panel);
+  });
+}
+
 function loadYT() {
   const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 }
@@ -982,7 +1017,7 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
 }));
 $('#resetBtn').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); location.reload(); });
 
-buildStations();
+buildStations(); buildPeek();
 refresh();
 if (location.protocol === 'file:') Object.values(RT).forEach(rt => showVideoError(rt, 153)); else loadYT();
 </script>
